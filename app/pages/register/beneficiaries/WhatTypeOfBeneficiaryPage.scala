@@ -47,13 +47,13 @@ case object WhatTypeOfBeneficiaryPage extends QuestionPage[WhatTypeOfBeneficiary
       OtherBeneficiaries.path
     )
 
-    implicit class RemoveSubTypes(userAnswers: Either[TrustErrors, UserAnswers]) {
+    extension (answers: Either[TrustErrors, UserAnswers]) {
       def removeAllSubTypes(): Either[TrustErrors, UserAnswers]                =
-        userAnswers.removeCharityOrTrustSubType().removeCompanyOrEmploymentSubType()
+        answers.removeCharityOrTrustSubType().removeCompanyOrEmploymentSubType()
       def removeCharityOrTrustSubType(): Either[TrustErrors, UserAnswers]      =
-        userAnswers.flatMap(_.remove(CharityOrTrustPage))
+        answers.flatMap(_.remove(CharityOrTrustPage))
       def removeCompanyOrEmploymentSubType(): Either[TrustErrors, UserAnswers] =
-        userAnswers.flatMap(_.remove(CompanyOrEmploymentRelatedPage))
+        answers.flatMap(_.remove(CompanyOrEmploymentRelatedPage))
     }
 
     value match {
