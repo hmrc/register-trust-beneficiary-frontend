@@ -63,7 +63,7 @@ class IndexActionFilterProviderSpec extends SpecBase {
       mockErrorHandler
     )
 
-    def stubNotFound(): Unit = {
+    def stubNotFound(): Unit =
       when(
         mockErrorHandler.onClientError(
           any[RequestHeader](),
@@ -71,7 +71,7 @@ class IndexActionFilterProviderSpec extends SpecBase {
           any[String]()
         )
       ).thenReturn(Future.successful(NotFound))
-    }
+
   }
 
   "IndexActionFilterProvider" must {
@@ -314,4 +314,5 @@ class IndexActionFilterProviderSpec extends SpecBase {
       status(result) mustBe NOT_FOUND
     }
   }
+
 }

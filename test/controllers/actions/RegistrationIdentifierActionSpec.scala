@@ -43,11 +43,11 @@ class RegistrationIdentifierActionSpec extends SpecBase {
     new TrustsAuthorisedFunctions(mockAuthConnector, appConfig)
 
   private def authRetrievals(
-                              affinityGroup: AffinityGroup,
-                              enrolment: Enrolments
-                            ) =
+    affinityGroup: AffinityGroup,
+    enrolment: Enrolments
+  ) =
     Future.successful(
-      new~(new~(Some("id"), Some(affinityGroup)), enrolment)
+      new ~(new ~(Some("id"), Some(affinityGroup)), enrolment)
     )
 
   private val agentEnrolment = Enrolments(
@@ -110,11 +110,10 @@ class RegistrationIdentifierActionSpec extends SpecBase {
 
           val fakeAction: Action[AnyContent] =
             identify { request =>
-
-              request.identifier mustBe "id"
+              request.identifier    mustBe "id"
               request.affinityGroup mustBe AffinityGroup.Agent
-              request.agentARN mustBe Some("SomeVal")
-              request.enrolments mustBe agentEnrolment
+              request.agentARN      mustBe Some("SomeVal")
+              request.enrolments    mustBe agentEnrolment
 
               Results.Ok
             }
@@ -159,11 +158,11 @@ class RegistrationIdentifierActionSpec extends SpecBase {
         idRequest,
         request => {
 
-          request mustBe idRequest
-          request.identifier mustBe "id"
+          request               mustBe idRequest
+          request.identifier    mustBe "id"
           request.affinityGroup mustBe AffinityGroup.Agent
-          request.enrolments mustBe agentEnrolment
-          request.agentARN mustBe Some("SomeVal")
+          request.enrolments    mustBe agentEnrolment
+          request.agentARN      mustBe Some("SomeVal")
 
           Future.successful(Results.Ok)
         }
@@ -197,4 +196,5 @@ class RegistrationIdentifierActionSpec extends SpecBase {
       result mustBe a[AffinityGroupIdentifierAction[?]]
     }
   }
+
 }

@@ -75,13 +75,13 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
   )
 
   private def mockAuthRetrievals(
-                                  internalId: Option[String],
-                                  affinityGroup: Option[AffinityGroup],
-                                  enrolments: Enrolments
-                                ): Unit = {
+    internalId: Option[String],
+    affinityGroup: Option[AffinityGroup],
+    enrolments: Enrolments
+  ): Unit = {
 
     val retrievals: RetrievalType =
-      new~(new~(internalId, affinityGroup), enrolments)
+      new ~(new ~(internalId, affinityGroup), enrolments)
 
     when(
       mockAuthConnector.authorise(
@@ -524,7 +524,6 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
         val capturingAction: Action[AnyContent] =
           actionBuilder { request =>
-
             request match {
 
               case identifierRequest: IdentifierRequest[?] =>
@@ -573,7 +572,6 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
         val capturingAction: Action[AnyContent] =
           actionBuilder { request =>
-
             request match {
 
               case identifierRequest: IdentifierRequest[?] =>

@@ -132,4 +132,5 @@ class RequiredAnswerActionSpec extends SpecBase {
       )
     }
   }
+
 }

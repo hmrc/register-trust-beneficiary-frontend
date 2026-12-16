@@ -54,9 +54,12 @@ class AddressSpec extends SpecBase {
 
     "return an error for invalid address JSON" in {
 
-      Json.obj(
-        "line1" -> "10 High Street"
-      ).validate[Address].isError mustBe true
+      Json
+        .obj(
+          "line1" -> "10 High Street"
+        )
+        .validate[Address]
+        .isError mustBe true
     }
 
     "return an error for empty JSON" in {
@@ -67,10 +70,10 @@ class AddressSpec extends SpecBase {
     "prefer a UK address when both postcode and country are present" in {
 
       val json = Json.obj(
-        "line1" -> "10 High Street",
-        "line2" -> "Slough",
+        "line1"    -> "10 High Street",
+        "line2"    -> "Slough",
         "postcode" -> "SL1 1AA",
-        "country" -> "GB"
+        "country"  -> "GB"
       )
 
       assert(
@@ -86,8 +89,8 @@ class AddressSpec extends SpecBase {
       val address: Address = ukAddress
 
       Json.toJson(address) mustBe Json.obj(
-        "line1" -> "10 High Street",
-        "line2" -> "Slough",
+        "line1"    -> "10 High Street",
+        "line2"    -> "Slough",
         "postcode" -> "SL1 1AA"
       )
     }
@@ -97,8 +100,8 @@ class AddressSpec extends SpecBase {
       val address: Address = internationalAddress
 
       Json.toJson(address) mustBe Json.obj(
-        "line1" -> "10 Main Street",
-        "line2" -> "Mumbai",
+        "line1"   -> "10 Main Street",
+        "line2"   -> "Mumbai",
         "country" -> "IN"
       )
     }
@@ -127,4 +130,5 @@ class AddressSpec extends SpecBase {
       (json \ "line3").as[String] mustBe "Maharashtra"
     }
   }
+
 }
