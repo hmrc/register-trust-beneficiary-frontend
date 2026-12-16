@@ -18,7 +18,7 @@ package navigation
 
 import models.ReadableUserAnswers
 import pages.Page
-import pages.register.beneficiaries.classofbeneficiaries._
+import pages.register.beneficiaries.classofbeneficiaries.*
 import play.api.mvc.Call
 
 class ClassOfBeneficiariesNavigator extends Navigator {

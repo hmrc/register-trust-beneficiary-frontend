@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.charityortrust.charity
 
 import cats.data.EitherT
 import config.annotations.CharityBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.charity.NameRequiredAction
 import forms.UKAddressFormProvider
 import navigation.Navigator
@@ -44,7 +44,7 @@ class CharityAddressUKController @Inject() (
   formProvider: UKAddressFormProvider,
   view: CharityAddressUKView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -69,7 +69,7 @@ class CharityAddressUKController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, charityName, index))),
+          (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, charityName, index))),
           value => {
             val result = for {
               updatedAnswers <- EitherT(Future.successful(request.userAnswers.set(CharityAddressUKPage(index), value)))

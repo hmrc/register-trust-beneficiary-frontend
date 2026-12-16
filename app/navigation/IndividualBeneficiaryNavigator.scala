@@ -16,15 +16,15 @@
 
 package navigation
 
-import controllers.register.beneficiaries.individualBeneficiary.mld5.routes._
-import controllers.register.beneficiaries.individualBeneficiary.routes._
+import controllers.register.beneficiaries.individualBeneficiary.mld5.routes.*
+import controllers.register.beneficiaries.individualBeneficiary.routes.*
 import models.ReadableUserAnswers
 import models.registration.pages.KindOfTrust.Employees
 import pages.Page
 import pages.register.KindOfTrustPage
 import pages.register.beneficiaries.AnswersPage
-import pages.register.beneficiaries.individual._
-import pages.register.beneficiaries.individual.mld5._
+import pages.register.beneficiaries.individual.*
+import pages.register.beneficiaries.individual.mld5.*
 import play.api.mvc.Call
 
 class IndividualBeneficiaryNavigator extends Navigator {

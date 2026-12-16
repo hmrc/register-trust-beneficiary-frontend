@@ -45,7 +45,7 @@ class DiscretionYesNoController @Inject() (
   formProvider: YesNoFormProvider,
   view: DiscretionYesNoView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className           = getClass.getSimpleName

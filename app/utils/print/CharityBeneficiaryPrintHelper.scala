@@ -17,11 +17,11 @@
 package utils.print
 
 import com.google.inject.Inject
-import controllers.register.beneficiaries.charityortrust.charity.mld5.routes._
-import controllers.register.beneficiaries.charityortrust.charity.routes._
+import controllers.register.beneficiaries.charityortrust.charity.mld5.routes.*
+import controllers.register.beneficiaries.charityortrust.charity.routes.*
 import models.UserAnswers
-import pages.register.beneficiaries.charityortrust.charity._
-import pages.register.beneficiaries.charityortrust.charity.mld5._
+import pages.register.beneficiaries.charityortrust.charity.*
+import pages.register.beneficiaries.charityortrust.charity.mld5.*
 import play.api.i18n.Messages
 import viewmodels.AnswerRow
 
@@ -29,7 +29,7 @@ class CharityBeneficiaryPrintHelper @Inject() (answerRowConverter: AnswerRowConv
 
   override val beneficiaryType: String = "charityBeneficiary"
 
-  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
+  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
     messages: Messages
   ): Seq[AnswerRow] = {
     val bound: answerRowConverter.Bound = answerRowConverter.bind(userAnswers, name)

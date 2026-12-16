@@ -21,18 +21,18 @@ import pages.register.beneficiaries.WhatTypeOfBeneficiaryPage
 import pages.register.beneficiaries.charityortrust.CharityOrTrustPage
 import pages.register.beneficiaries.companyoremploymentrelated.CompanyOrEmploymentRelatedPage
 import play.api.Logging
-import play.api.libs.json._
+import play.api.libs.json.*
 import queries.{Gettable, Settable}
-import sections.beneficiaries._
+import sections.beneficiaries.*
 
 trait ReadableUserAnswers {
   val data: JsObject
   val isTaxable: Boolean = true
 
-  def get[A](page: Gettable[A])(implicit rds: Reads[A]): Option[A] =
+  def get[A](page: Gettable[A])(using rds: Reads[A]): Option[A] =
     getAtPath(page.path)
 
-  def getAtPath[A](path: JsPath)(implicit rds: Reads[A]): Option[A] =
+  def getAtPath[A](path: JsPath)(using rds: Reads[A]): Option[A] =
     Reads.at(path).reads(data) match {
       case JsSuccess(value, _) => Some(value)
       case JsError(_)          => None
@@ -62,7 +62,7 @@ trait ReadableUserAnswers {
 case class ReadOnlyUserAnswers(data: JsObject) extends ReadableUserAnswers
 
 object ReadOnlyUserAnswers {
-  implicit lazy val formats: OFormat[ReadOnlyUserAnswers] = Json.format[ReadOnlyUserAnswers]
+  given formats: OFormat[ReadOnlyUserAnswers] = Json.format[ReadOnlyUserAnswers]
 }
 
 final case class UserAnswers(
@@ -72,7 +72,7 @@ final case class UserAnswers(
   override val isTaxable: Boolean = true
 ) extends ReadableUserAnswers with Logging {
 
-  def set[A](page: Settable[A], value: A)(implicit writes: Writes[A]): Either[TrustErrors, UserAnswers] = {
+  def set[A](page: Settable[A], value: A)(using writes: Writes[A]): Either[TrustErrors, UserAnswers] = {
 
     val updatedData = data.setObject(page.path, Json.toJson(value)) match {
       case JsSuccess(jsValue, _) =>
@@ -121,28 +121,35 @@ final case class UserAnswers(
 
 object UserAnswers {
 
-  implicit lazy val reads: Reads[UserAnswers] = {
+  given reads: Reads[UserAnswers] = {
 
-    import play.api.libs.functional.syntax._
+    import play.api.libs.functional.syntax.*
 
     (
       (__ \ "_id").read[String] and
         (__ \ "data").read[JsObject] and
         (__ \ "internalId").read[String] and
         (__ \ "isTaxable").readWithDefault[Boolean](true)
-    )(UserAnswers.apply _)
+    )(UserAnswers.apply)
   }
 
-  implicit lazy val writes: OWrites[UserAnswers] = {
+  given writes: OWrites[UserAnswers] = {
 
-    import play.api.libs.functional.syntax._
+    import play.api.libs.functional.syntax.*
 
     (
       (__ \ "_id").write[String] and
         (__ \ "data").write[JsObject] and
         (__ \ "internalId").write[String] and
         (__ \ "isTaxable").write[Boolean]
-    )(unlift(UserAnswers.unapply))
+    )(userAnswers =>
+      (
+        userAnswers.draftId,
+        userAnswers.data,
+        userAnswers.internalAuthId,
+        userAnswers.isTaxable
+      )
+    )
   }
 
 }

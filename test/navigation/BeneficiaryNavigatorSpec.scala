@@ -17,15 +17,15 @@
 package navigation
 
 import base.SpecBase
-import controllers.register.beneficiaries.charityortrust.charity.{routes => charityRoutes}
-import controllers.register.beneficiaries.charityortrust.trust.{routes => trustRoutes}
-import controllers.register.beneficiaries.charityortrust.{routes => charityortrustRoutes}
-import controllers.register.beneficiaries.classofbeneficiaries.{routes => classOfBeneficiariesRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.company.{routes => companyRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => largeRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.{routes => companyOrEmploymentRelatedRoutes}
-import controllers.register.beneficiaries.individualBeneficiary.{routes => individualRoutes}
-import controllers.register.beneficiaries.other.{routes => otherRoutes}
+import controllers.register.beneficiaries.charityortrust.charity.routes as charityRoutes
+import controllers.register.beneficiaries.charityortrust.routes as charityortrustRoutes
+import controllers.register.beneficiaries.charityortrust.trust.routes as trustRoutes
+import controllers.register.beneficiaries.classofbeneficiaries.routes as classOfBeneficiariesRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.company.routes as companyRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as largeRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.routes as companyOrEmploymentRelatedRoutes
+import controllers.register.beneficiaries.individualBeneficiary.routes as individualRoutes
+import controllers.register.beneficiaries.other.routes as otherRoutes
 import generators.Generators
 import models.Status.Completed
 import models.core.pages.FullName
@@ -33,17 +33,17 @@ import models.registration.pages.{AddABeneficiary, CharityOrTrust, WhatTypeOfBen
 import models.{CompanyOrEmploymentRelatedToAdd, UserAnswers}
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.entitystatus._
-import pages.register.beneficiaries._
+import pages.entitystatus.*
+import pages.register.beneficiaries.*
 import pages.register.beneficiaries.charityortrust.charity.CharityNamePage
 import pages.register.beneficiaries.charityortrust.{CharityOrTrustPage, trust}
 import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescriptionPage
 import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.LargeBeneficiaryNamePage
 import pages.register.beneficiaries.companyoremploymentrelated.{CompanyOrEmploymentRelatedPage, company}
-import pages.register.beneficiaries.individual._
+import pages.register.beneficiaries.individual.*
 import pages.register.beneficiaries.other.DescriptionPage
 import play.api.mvc.Call
-import sections.beneficiaries._
+import sections.beneficiaries.*
 import uk.gov.hmrc.http.HttpVerbs.GET
 import utils.Constants.MAX
 

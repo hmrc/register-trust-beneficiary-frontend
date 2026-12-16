@@ -43,8 +43,8 @@ class WhatTypeOfBeneficiaryViewSpec extends ViewBehaviours {
     RadioOption(roPrefix, WhatTypeOfBeneficiary.Other.toString)
   )
 
-  def applyView(form: Form[_], isAdded: Boolean): HtmlFormat.Appendable =
-    view.apply(form, fakeDraftId, isAdded, defaultOptions)(fakeRequest, messages)
+  def applyView(form: Form[?], isAdded: Boolean): HtmlFormat.Appendable =
+    view.apply(form, fakeDraftId, isAdded, defaultOptions)(using fakeRequest, messages)
 
   "WhatTypeOfBeneficiaryView" must {
 

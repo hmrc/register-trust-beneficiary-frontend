@@ -18,12 +18,14 @@ package controllers.actions
 
 import base.SpecBase
 import config.FrontendAppConfig
+import models.requests.IdentifierRequest
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import play.api.mvc.{Action, AnyContent, DefaultActionBuilder, Results}
-import play.api.test.Helpers._
-import uk.gov.hmrc.auth.core._
+import play.api.test.Helpers.*
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.retrieve.{Retrieval, ~}
+import uk.gov.hmrc.http.UnauthorizedException
 
 import scala.concurrent.Future
 
@@ -72,6 +74,30 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
     Set(Enrolment("HMRC-TERSNT-ORG", List(EnrolmentIdentifier("URN", "")), "Activated", None))
   )
 
+  private def mockAuthRetrievals(
+                                  internalId: Option[String],
+                                  affinityGroup: Option[AffinityGroup],
+                                  enrolments: Enrolments
+                                ): Unit = {
+
+    val retrievals: RetrievalType =
+      new~(new~(internalId, affinityGroup), enrolments)
+
+    when(
+      mockAuthConnector.authorise(
+        any(),
+        any[Retrieval[RetrievalType]]()
+      )(using any(), any())
+    ).thenReturn(Future.successful(retrievals))
+  }
+
+  private def identifierAction: AffinityGroupIdentifierAction[AnyContent] =
+    new AffinityGroupIdentifierAction(
+      fakeAction,
+      trustsAuth,
+      appConfig
+    )
+
   "invoking an AuthenticatedIdentifier" when {
     "an Agent user" must {
 
@@ -81,7 +107,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
           val application = applicationBuilder(userAnswers = None).build()
 
-          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
             .thenReturn(authRetrievals(AffinityGroup.Agent, noEnrollment))
 
           val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -95,7 +121,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
           val application = applicationBuilder(userAnswers = None).build()
 
-          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
             .thenReturn(authRetrievals(AffinityGroup.Agent, emptyAgentEnrolment))
 
           val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -111,7 +137,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
           val application = applicationBuilder(userAnswers = None).build()
 
-          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
             .thenReturn(authRetrievals(AffinityGroup.Agent, agentEnrolment))
 
           val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -129,7 +155,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
           val application = applicationBuilder(userAnswers = None).build()
 
-          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+          when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
             .thenReturn(authRetrievals(AffinityGroup.Organisation, agentEnrolment))
 
           val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -146,7 +172,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
             val application = applicationBuilder(userAnswers = None).build()
 
-            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
               .thenReturn(authRetrievals(AffinityGroup.Organisation, trustsTaxableEnrolment))
 
             val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -160,7 +186,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
               val application = applicationBuilder(userAnswers = None).build()
 
-              when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+              when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
                 .thenReturn(authRetrievals(AffinityGroup.Organisation, emptyTaxableEnrolment))
 
               val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -179,7 +205,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
             val application = applicationBuilder(userAnswers = None).build()
 
-            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
               .thenReturn(authRetrievals(AffinityGroup.Organisation, trustsNonTaxableEnrolment))
 
             val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -194,7 +220,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
             val application = applicationBuilder(userAnswers = None).build()
 
-            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+            when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
               .thenReturn(authRetrievals(AffinityGroup.Organisation, emptyNonTaxableEnrolment))
 
             val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -211,7 +237,7 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
         val application = applicationBuilder(userAnswers = None).build()
 
-        when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any()))
+        when(mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any()))
           .thenReturn(authRetrievals(AffinityGroup.Individual, noEnrollment))
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
@@ -229,8 +255,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed MissingBearerToken())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed MissingBearerToken())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -248,8 +274,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed BearerTokenExpired())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed BearerTokenExpired())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -267,8 +293,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed InsufficientEnrolments())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed InsufficientEnrolments())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -285,8 +311,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed InsufficientConfidenceLevel())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed InsufficientConfidenceLevel())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -303,8 +329,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed UnsupportedAuthProvider())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed UnsupportedAuthProvider())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -321,8 +347,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed UnsupportedAffinityGroup())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed UnsupportedAffinityGroup())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -339,8 +365,8 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
         val application = applicationBuilder(userAnswers = None).build()
 
         when(
-          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(any(), any())
-        ) thenReturn (Future failed UnsupportedCredentialRole())
+          mockAuthConnector.authorise(any(), any[Retrieval[RetrievalType]]())(using any(), any())
+        ).thenReturn(Future failed UnsupportedCredentialRole())
 
         val result = new AffinityGroupIdentifierAction(fakeAction, trustsAuth, appConfig).apply(fakeRequest)
 
@@ -348,6 +374,256 @@ class AffinityGroupIdentifierActionSpec extends SpecBase {
 
         redirectLocation(result) mustBe Some(controllers.routes.UnauthorisedController.onPageLoad.url)
         application.stop()
+      }
+    }
+
+    "AffinityGroupIdentifierAction scenarios" must {
+
+      "redirect an agent to create an Agent Services Account when the ARN identifier is missing" in {
+
+        val enrolments = Enrolments(
+          Set(
+            Enrolment(
+              "HMRC-AS-AGENT",
+              List.empty[EnrolmentIdentifier],
+              "Activated",
+              None
+            )
+          )
+        )
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Agent),
+          enrolments
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        status(result) mustBe SEE_OTHER
+
+        redirectLocation(result).value mustBe
+          appConfig.createAgentServicesAccountUrl
+      }
+
+      "allow an organisation with no enrolments to continue" in {
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Organisation),
+          noEnrollment
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        status(result) mustBe OK
+      }
+
+      "allow an organisation to continue when the taxable enrolment identifier is missing" in {
+
+        val enrolments = Enrolments(
+          Set(
+            Enrolment(
+              "HMRC-TERS-ORG",
+              List.empty[EnrolmentIdentifier],
+              "Activated",
+              None
+            )
+          )
+        )
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Organisation),
+          enrolments
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        status(result) mustBe OK
+      }
+
+      "allow an organisation to continue when the non-taxable enrolment identifier is missing" in {
+
+        val enrolments = Enrolments(
+          Set(
+            Enrolment(
+              "HMRC-TERSNT-ORG",
+              List.empty[EnrolmentIdentifier],
+              "Activated",
+              None
+            )
+          )
+        )
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Organisation),
+          enrolments
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        status(result) mustBe OK
+      }
+
+      "redirect to the unauthorised page when the affinity group is missing" in {
+
+        mockAuthRetrievals(
+          Some("id"),
+          None,
+          noEnrollment
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        status(result) mustBe SEE_OTHER
+
+        redirectLocation(result).value mustBe
+          controllers.routes.UnauthorisedController.onPageLoad.url
+      }
+
+      "throw an UnauthorizedException when the internal ID is missing" in {
+
+        mockAuthRetrievals(
+          None,
+          Some(AffinityGroup.Organisation),
+          noEnrollment
+        )
+
+        val result = identifierAction.apply(fakeRequest)
+
+        val exception = result.failed.futureValue
+
+        exception mustBe a[UnauthorizedException]
+
+        exception.getMessage mustBe
+          "Unable to retrieve internal Id"
+      }
+
+      "propagate an unexpected authentication exception" in {
+
+        val exception =
+          new RuntimeException("Unexpected authentication error")
+
+        when(
+          mockAuthConnector.authorise(
+            any(),
+            any[Retrieval[RetrievalType]]()
+          )(using any(), any())
+        ).thenReturn(Future.failed(exception))
+
+        val result = identifierAction.apply(fakeRequest)
+
+        result.failed.futureValue mustBe exception
+      }
+
+      "construct the correct IdentifierRequest for an authenticated agent" in {
+
+        val originalRequest = fakeRequest
+
+        val capturingAction: Action[AnyContent] =
+          actionBuilder { request =>
+
+            request match {
+
+              case identifierRequest: IdentifierRequest[?] =>
+
+                identifierRequest.identifier mustBe "id"
+
+                identifierRequest.affinityGroup mustBe
+                  AffinityGroup.Agent
+
+                identifierRequest.enrolments mustBe
+                  agentEnrolment
+
+                identifierRequest.agentARN mustBe
+                  Some("SomeVal")
+
+                identifierRequest.request mustBe
+                  originalRequest
+
+                Results.Ok
+
+              case _ =>
+                fail("Expected an IdentifierRequest")
+            }
+          }
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Agent),
+          agentEnrolment
+        )
+
+        val action = new AffinityGroupIdentifierAction(
+          capturingAction,
+          trustsAuth,
+          appConfig
+        )
+
+        val result = action.apply(originalRequest)
+
+        status(result) mustBe OK
+      }
+
+      "construct the correct IdentifierRequest for an authenticated organisation" in {
+
+        val originalRequest = fakeRequest
+
+        val capturingAction: Action[AnyContent] =
+          actionBuilder { request =>
+
+            request match {
+
+              case identifierRequest: IdentifierRequest[?] =>
+
+                identifierRequest.identifier mustBe "id"
+
+                identifierRequest.affinityGroup mustBe
+                  AffinityGroup.Organisation
+
+                identifierRequest.enrolments mustBe
+                  noEnrollment
+
+                identifierRequest.agentARN mustBe None
+
+                identifierRequest.request mustBe
+                  originalRequest
+
+                Results.Ok
+
+              case _ =>
+                fail("Expected an IdentifierRequest")
+            }
+          }
+
+        mockAuthRetrievals(
+          Some("id"),
+          Some(AffinityGroup.Organisation),
+          noEnrollment
+        )
+
+        val action = new AffinityGroupIdentifierAction(
+          capturingAction,
+          trustsAuth,
+          appConfig
+        )
+
+        val result = action.apply(originalRequest)
+
+        status(result) mustBe OK
+      }
+
+      "delegate the body parser to the underlying action" in {
+
+        identifierAction.parser mustBe fakeAction.parser
+      }
+
+      "delegate the execution context to the underlying action" in {
+
+        identifierAction.executionContext mustBe
+          fakeAction.executionContext
       }
     }
   }

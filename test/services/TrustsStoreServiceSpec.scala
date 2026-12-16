@@ -21,7 +21,7 @@ import cats.data.EitherT
 import connectors.TrustsStoreConnector
 import errors.TrustErrors
 import models.TaskStatus
-import org.mockito.ArgumentMatchers.{any, eq => eqTo}
+import org.mockito.ArgumentMatchers.{any, eq as eqTo}
 import org.mockito.Mockito.{verify, when}
 
 import scala.concurrent.Future
@@ -35,14 +35,14 @@ class TrustsStoreServiceSpec extends SpecBase {
   ".updateTaskStatus" must {
     "call trusts store connector" in {
 
-      when(mockConnector.updateTaskStatus(any(), any())(any(), any()))
+      when(mockConnector.updateTaskStatus(any(), any())(using any(), any()))
         .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
       val result = trustsStoreService.updateTaskStatus(draftId, TaskStatus.Completed)
 
       whenReady(result.value) { res =>
         res mustBe Right(true)
-        verify(mockConnector).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(any(), any())
+        verify(mockConnector).updateTaskStatus(eqTo(draftId), eqTo(TaskStatus.Completed))(using any(), any())
       }
     }
   }

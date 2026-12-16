@@ -17,10 +17,10 @@
 package repositories
 
 import mapping.registration.BeneficiariesMapper
-import models._
+import models.*
 import play.api.i18n.Messages
 import play.api.libs.json.Json
-import utils.answers._
+import utils.answers.*
 import viewmodels.{AnswerRow, AnswerSection}
 
 import javax.inject.Inject
@@ -36,7 +36,7 @@ class SubmissionSetFactory @Inject() (
   otherBeneficiaryAnswersHelper: OtherBeneficiaryAnswersHelper
 ) {
 
-  def createFrom(userAnswers: UserAnswers)(implicit messages: Messages): RegistrationSubmission.DataSet =
+  def createFrom(userAnswers: UserAnswers)(using messages: Messages): RegistrationSubmission.DataSet =
 
     RegistrationSubmission.DataSet(
       Json.toJson(userAnswers),
@@ -52,7 +52,7 @@ class SubmissionSetFactory @Inject() (
 
   def answerSections(
     userAnswers: UserAnswers
-  )(implicit messages: Messages): List[RegistrationSubmission.AnswerSection] = {
+  )(using messages: Messages): List[RegistrationSubmission.AnswerSection] = {
 
     val entitySections = List(
       individualBeneficiaryAnswersHelper.beneficiaries(userAnswers),

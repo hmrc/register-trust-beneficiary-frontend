@@ -22,7 +22,7 @@ import controllers.actions.register.{
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.{Action, AnyContent, MessagesControllerComponents}
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
-import views.html.register.beneficiaries._
+import views.html.register.beneficiaries.*
 
 import javax.inject.Inject
 

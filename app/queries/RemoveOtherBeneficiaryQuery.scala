@@ -21,5 +21,5 @@ import sections.beneficiaries.{Beneficiaries, OtherBeneficiaries}
 
 final case class RemoveOtherBeneficiaryQuery(index: Int) extends Settable[Boolean] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ OtherBeneficiaries \ index
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ OtherBeneficiaries.toString \ index
 }

@@ -20,10 +20,10 @@ import com.google.inject.Inject
 import config.FrontendAppConfig
 import models.requests.IdentifierRequest
 import play.api.Logging
-import play.api.mvc.Results._
-import play.api.mvc._
+import play.api.mvc.*
+import play.api.mvc.Results.*
+import uk.gov.hmrc.auth.core.*
 import uk.gov.hmrc.auth.core.AffinityGroup.{Agent, Organisation}
-import uk.gov.hmrc.auth.core._
 import uk.gov.hmrc.auth.core.retrieve.v2.Retrievals
 import uk.gov.hmrc.auth.core.retrieve.~
 import uk.gov.hmrc.http.{HeaderCarrier, UnauthorizedException}
@@ -115,38 +115,54 @@ class AffinityGroupIdentifierAction[A] @Inject() (
 
   }
 
-  def apply(request: Request[A]): Future[Result] = {
+  override def apply(request: Request[A]): Future[Result] = {
 
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given ec: ExecutionContext = executionContext
+
+    given hc: HeaderCarrier =
+      HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     val retrievals = Retrievals.internalId and
       Retrievals.affinityGroup and
       Retrievals.allEnrolments
 
-    trustsAuthFunctions.authorised().retrieve(retrievals) {
-      case Some(internalId) ~ Some(Agent) ~ enrolments        =>
-        authoriseAgent(request, enrolments, internalId, action)
-      case Some(internalId) ~ Some(Organisation) ~ enrolments =>
-        authoriseOrg(request, enrolments, internalId, action)
-      case Some(_) ~ _ ~ _                                    =>
-        logger.info(
-          logMessage(
-            methodName = "apply",
-            sessionId = Session.id(hc),
-            message = "Unauthorised due to affinityGroup being Individual"
+    trustsAuthFunctions
+      .authorised()
+      .retrieve(retrievals) {
+        case Some(internalId) ~ Some(Agent) ~ enrolments =>
+          authoriseAgent(request, enrolments, internalId, action)
+
+        case Some(internalId) ~ Some(Organisation) ~ enrolments =>
+          authoriseOrg(request, enrolments, internalId, action)
+
+        case Some(_) ~ _ ~ _ =>
+          logger.info(
+            logMessage(
+              methodName = "apply",
+              sessionId = Session.id(hc),
+              message = "Unauthorised due to affinityGroup being Individual"
+            )
           )
-        )
-        Future.successful(Redirect(controllers.routes.UnauthorisedController.onPageLoad))
-      case _                                                  =>
-        logger.warn(
-          logMessage(methodName = "apply", sessionId = Session.id(hc), message = "Unable to retrieve internal id")
-        )
-        throw new UnauthorizedException("Unable to retrieve internal Id")
-    } recover trustsAuthFunctions.recoverFromAuthorisation
+          Future.successful(
+            Redirect(controllers.routes.UnauthorisedController.onPageLoad)
+          )
+
+        case _ =>
+          logger.warn(
+            logMessage(
+              methodName = "apply",
+              sessionId = Session.id(hc),
+              message = "Unable to retrieve internal id"
+            )
+          )
+          throw new UnauthorizedException("Unable to retrieve internal Id")
+
+      }
+      .recover(trustsAuthFunctions.recoverFromAuthorisation)
   }
 
-  override def parser: BodyParser[A]                       = action.parser
-  implicit override def executionContext: ExecutionContext = action.executionContext
+  override def parser: BodyParser[A]              = action.parser
+  override def executionContext: ExecutionContext = action.executionContext
 
   private def logMessage(methodName: String, sessionId: String, message: String): String =
     s"[AffinityGroupIdentifierAction][$methodName][Session ID: $sessionId] $message"

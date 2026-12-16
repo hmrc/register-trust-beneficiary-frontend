@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.individualBeneficiary
 
 import cats.data.EitherT
 import config.annotations.IndividualBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.{
   DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
 }
@@ -53,12 +53,12 @@ class NationalInsuranceNumberController @Inject() (
   view: NationalInsuranceNumberView,
   technicalErrorView: TechnicalErrorView,
   draftRegistrationService: DraftRegistrationService
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
 
-  private def getForm(draftId: String, index: Int)(implicit
+  private def getForm(draftId: String, index: Int)(using
     request: RegistrationDataRequest[AnyContent]
   ): TrustEnvelope[Form[String]] =
     for {
@@ -71,7 +71,7 @@ class NationalInsuranceNumberController @Inject() (
       Seq(existingSettlorNinos)
     )
 
-  private def getSettlorNinos(draftId: String)(implicit
+  private def getSettlorNinos(draftId: String)(using
     request: RegistrationDataRequest[AnyContent]
   ): TrustEnvelope[String] =
     draftRegistrationService.retrieveSettlorNinos(draftId)
@@ -111,7 +111,7 @@ class NationalInsuranceNumberController @Inject() (
         form
           .bindFromRequest()
           .fold(
-            (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, name, index))),
+            (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, name, index))),
             value => {
               val result = for {
                 updatedAnswers <-

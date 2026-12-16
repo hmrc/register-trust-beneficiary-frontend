@@ -20,11 +20,11 @@ import base.SpecBase
 import generators.Generators
 import models.core.pages.{InternationalAddress, UKAddress}
 import models.{AddressType, CharityType, IdentificationOrgType}
-import pages.register.beneficiaries.charityortrust.charity._
+import pages.register.beneficiaries.charityortrust.charity.*
 import pages.register.beneficiaries.charityortrust.charity.mld5.{
   CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
 }
-import utils.Constants._
+import utils.Constants.*
 
 class CharityBeneficiaryMapperSpec extends SpecBase with Generators {
 

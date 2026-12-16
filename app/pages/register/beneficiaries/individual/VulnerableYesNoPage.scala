@@ -22,7 +22,7 @@ import sections.beneficiaries.{Beneficiaries, IndividualBeneficiaries}
 
 final case class VulnerableYesNoPage(index: Int) extends QuestionPage[Boolean] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ IndividualBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ IndividualBeneficiaries.toString \ index \ toString
 
   override def toString: String = "vulnerableYesNo"
 }

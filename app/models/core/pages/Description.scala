@@ -28,6 +28,6 @@ case class Description(
 
 object Description {
 
-  implicit lazy val formats: OFormat[Description] = Json.format[Description]
+  given formats: OFormat[Description] = Json.format[Description]
 
 }

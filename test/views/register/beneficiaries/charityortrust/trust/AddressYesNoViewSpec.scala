@@ -39,8 +39,8 @@ class AddressYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[AddressYesNoView](Some(userAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, name, index)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, name, index)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 

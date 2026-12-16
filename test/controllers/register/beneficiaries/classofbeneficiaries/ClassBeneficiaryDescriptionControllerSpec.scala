@@ -33,7 +33,7 @@ import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescrip
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescriptionView
 
@@ -65,7 +65,7 @@ class ClassBeneficiaryDescriptionControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index)(request, messages).toString
+        view(form, fakeDraftId, index)(using request, messages).toString
 
       application.stop()
     }
@@ -85,7 +85,7 @@ class ClassBeneficiaryDescriptionControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("answer"), fakeDraftId, index)(request, messages).toString
+        view(form.fill("answer"), fakeDraftId, index)(using request, messages).toString
 
       application.stop()
     }
@@ -109,7 +109,7 @@ class ClassBeneficiaryDescriptionControllerSpec extends SpecBase {
       redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
       val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-      verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+      verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
       uaCaptor.getValue.get(ClassBeneficiaryStatus(index)).get mustBe Completed
 
       application.stop()
@@ -135,7 +135,7 @@ class ClassBeneficiaryDescriptionControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -157,7 +157,7 @@ class ClassBeneficiaryDescriptionControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index)(request, messages).toString
+        view(boundForm, fakeDraftId, index)(using request, messages).toString
 
       application.stop()
     }

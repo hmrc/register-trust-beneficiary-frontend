@@ -18,11 +18,12 @@ package forms
 
 import config.FrontendAppConfig
 import forms.mappings.Mappings
-import javax.inject.Inject
 import models.UserAnswers
 import models.registration.pages.PassportOrIdCardDetails
 import play.api.data.Form
-import play.api.data.Forms._
+import play.api.data.Forms.*
+
+import javax.inject.Inject
 
 class PassportOrIdCardFormProvider @Inject() (appConfig: FrontendAppConfig) extends Mappings {
 
@@ -71,7 +72,9 @@ class PassportOrIdCardFormProvider @Inject() (appConfig: FrontendAppConfig) exte
           )
         )
       )
-    )(PassportOrIdCardDetails.apply)(PassportOrIdCardDetails.unapply)
+    )(PassportOrIdCardDetails.apply) { passportOrIdCardDetails =>
+      Some((passportOrIdCardDetails.country, passportOrIdCardDetails.cardNumber, passportOrIdCardDetails.expiryDate))
+    }
   )
 
 }

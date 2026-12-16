@@ -16,9 +16,9 @@
 
 package mapping.registration
 
-import models.{AddressType, PassportType}
 import models.core.pages.{Address, InternationalAddress, UKAddress}
 import models.registration.pages.PassportOrIdCardDetails
+import models.{AddressType, PassportType}
 import utils.Constants.GB
 
 object IdentificationMapper {

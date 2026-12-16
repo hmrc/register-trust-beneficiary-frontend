@@ -17,7 +17,7 @@
 package utils.print
 
 import com.google.inject.Inject
-import controllers.register.beneficiaries.classofbeneficiaries.routes._
+import controllers.register.beneficiaries.classofbeneficiaries.routes.*
 import models.UserAnswers
 import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescriptionPage
 import play.api.i18n.Messages
@@ -27,7 +27,7 @@ class ClassOfBeneficiaryPrintHelper @Inject() (answerRowConverter: AnswerRowConv
 
   override val beneficiaryType: String = "classOfBeneficiary"
 
-  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
+  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
     messages: Messages
   ): Seq[AnswerRow] = {
     val bound: answerRowConverter.Bound = answerRowConverter.bind(userAnswers, name)

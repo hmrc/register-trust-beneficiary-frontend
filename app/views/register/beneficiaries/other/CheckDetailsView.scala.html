@@ -15,7 +15,7 @@
  *@
 
 @import viewmodels.AnswerSection
-@import controllers.register.beneficiaries.other.routes._
+@import controllers.register.beneficiaries.other.routes.*
 @import utils.SectionFormatter.formatSections
 @import views.html.components.{SubmitButton, Heading}
 
@@ -27,7 +27,7 @@
     formHelper: FormWithCSRF
 )
 
-@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(implicit request: Request[_], messages: Messages)
+@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = messages("otherBeneficiary.checkDetails.title"),

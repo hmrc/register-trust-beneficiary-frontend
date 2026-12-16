@@ -21,6 +21,6 @@
     id: String = "",
     key: String,
     openInNewWindow: Boolean = false
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 <a id="@id" href="@href" @if(openInNewWindow) {target="_blank" rel="noopener noreferrer"} class="govuk-link">@messages(key)</a>

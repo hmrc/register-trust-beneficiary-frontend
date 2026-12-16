@@ -17,14 +17,15 @@
 package navigation
 
 import controllers.register.beneficiaries.other
-import javax.inject.Inject
 import models.ReadableUserAnswers
 import pages.Page
-import pages.register.beneficiaries.other._
+import pages.register.beneficiaries.other.*
 import pages.register.beneficiaries.other.mld5.{
   CountryOfResidencePage, CountryOfResidenceYesNoPage, UKResidentYesNoPage
 }
 import play.api.mvc.Call
+
+import javax.inject.Inject
 
 class OtherBeneficiaryNavigator @Inject() () extends Navigator {
 

@@ -18,17 +18,17 @@ package viewmodels.addAnother
 
 import models.Status
 import models.core.pages.FullName
-import play.api.libs.json.{Reads, _}
+import play.api.libs.json.*
 
 case class IndividualBeneficiaryViewModel(label: Option[String], status: Status) extends ViewModel
 
 object IndividualBeneficiaryViewModel {
 
-  import play.api.libs.functional.syntax._
+  import play.api.libs.functional.syntax.*
 
-  implicit val reads: Reads[IndividualBeneficiaryViewModel] = (
+  given reads: Reads[IndividualBeneficiaryViewModel] = (
     (__ \ "name").readNullable[FullName].map(_.map(_.toString)) and
       (__ \ "status").readWithDefault[Status](Status.InProgress)
-  )(IndividualBeneficiaryViewModel.apply _)
+  )(IndividualBeneficiaryViewModel.apply)
 
 }

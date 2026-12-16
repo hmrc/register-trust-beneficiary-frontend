@@ -29,5 +29,5 @@ final case class OtherBeneficiary(
 ) extends BeneficiaryWithAddress
 
 object OtherBeneficiary {
-  implicit val classFormat: Format[OtherBeneficiary] = Json.format[OtherBeneficiary]
+  given classFormat: Format[OtherBeneficiary] = Json.format[OtherBeneficiary]
 }

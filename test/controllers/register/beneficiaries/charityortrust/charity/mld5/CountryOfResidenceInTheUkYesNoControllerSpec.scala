@@ -26,7 +26,7 @@ import pages.register.beneficiaries.charityortrust.charity.mld5.CountryOfResiden
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.charityortrust.charity.mld5.CountryOfResidenceInTheUkYesNoView
 
@@ -59,7 +59,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, draftId, index, charityName)(request, messages).toString
+        view(form, draftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }
@@ -83,7 +83,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), draftId, index, charityName)(request, messages).toString
+        view(form.fill(true), draftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }
@@ -136,7 +136,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -162,7 +162,7 @@ class CountryOfResidenceInTheUkYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, draftId, index, charityName)(request, messages).toString
+        view(boundForm, draftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }

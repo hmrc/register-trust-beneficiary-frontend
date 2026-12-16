@@ -21,7 +21,7 @@ import models.core.pages.{FullName, InternationalAddress, UKAddress}
 import models.registration.pages.{PassportOrIdCardDetails, RoleInCompany}
 import models.{IdentificationType, YesNoDontKnow}
 import play.api.libs.functional.syntax.toFunctionalBuilderOps
-import play.api.libs.json._
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -59,14 +59,14 @@ object IndividualBeneficiary extends Beneficiary {
   def readMentalCapacity: Reads[Option[YesNoDontKnow]] =
     (__ \ Symbol("mentalCapacityYesNo"))
       .readNullable[Boolean]
-      .flatMap[Option[YesNoDontKnow]] { x: Option[Boolean] =>
+      .flatMap[Option[YesNoDontKnow]] { (x: Option[Boolean]) =>
         Reads(_ => JsSuccess(YesNoDontKnow.fromBoolean(x)))
       }
       .orElse {
         (__ \ Symbol("mentalCapacityYesNo")).readNullable[YesNoDontKnow]
       }
 
-  implicit val individualBeneficiaryReads: Reads[IndividualBeneficiary] =
+  given individualBeneficiaryReads: Reads[IndividualBeneficiary] =
     (
       (__ \ "name").read[FullName] and
         (__ \ "roleInCompany").readNullable[RoleInCompany] and
@@ -82,7 +82,7 @@ object IndividualBeneficiary extends Beneficiary {
         (__ \ "countryOfResidence").readNullable[String] and
         (__ \ "countryOfNationality").readNullable[String] and
         readMentalCapacity
-    )(IndividualBeneficiary.apply _)
+    )(IndividualBeneficiary.apply)
 
-  implicit val individualBeneficiaryWrites: Writes[IndividualBeneficiary] = Json.writes[IndividualBeneficiary]
+  given individualBeneficiaryWrites: Writes[IndividualBeneficiary] = Json.writes[IndividualBeneficiary]
 }

@@ -17,11 +17,11 @@
 package utils
 
 import base.SpecBase
-import controllers.register.beneficiaries.charityortrust.charity.{routes => charityRts}
+import controllers.register.beneficiaries.charityortrust.charity.routes as charityRts
 import models.Status.{Completed, InProgress}
 import models.UserAnswers
 import pages.entitystatus.CharityBeneficiaryStatus
-import pages.register.beneficiaries.charityortrust.charity._
+import pages.register.beneficiaries.charityortrust.charity.*
 import viewmodels.{AddRow, AddToRows}
 
 class AddABeneficiaryViewHelperSpec extends SpecBase {

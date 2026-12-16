@@ -16,11 +16,11 @@
 
 package views
 
-import play.twirl.api.{Html, HtmlFormat}
+import play.twirl.api.Html
 import views.behaviours.ViewBehaviours
 import views.html.MainTemplate
 
-import scala.jdk.CollectionConverters._
+import scala.jdk.CollectionConverters.*
 
 class MainTemplateViewSpec extends ViewBehaviours {
 
@@ -32,27 +32,27 @@ class MainTemplateViewSpec extends ViewBehaviours {
   "MainTemplate" must {
 
     "render via apply with only the required arguments" in {
-      val html = view(title)(mainContent)(fakeRequest, messages)
+      val html = view(title)(mainContent)(using fakeRequest, messages)
       html.toString must include("hello")
     }
 
     "render the page title in the <title> tag" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
       doc.select("title").first.text must include(title)
     }
 
     "render the report-technical-issue link" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
       assertRenderedByCssSelector(doc, "a.hmrc-report-technical-issue")
     }
 
     "render the service navigation component" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
       assertRenderedByCssSelector(doc, ".govuk-service-navigation")
     }
 
     "request the service navigation component on every generated link to a shared PlatUI page" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
 
       val sharedPagePaths = Seq(
         "/accessibility-statement/",
@@ -72,19 +72,19 @@ class MainTemplateViewSpec extends ViewBehaviours {
     }
 
     "not render the back link when backLink is None" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
       assertNotRenderedById(doc, "back")
     }
 
     "render the language toggle in the header (Welsh translation available)" in {
-      val doc = asDocument(view(title)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title)(mainContent)(using fakeRequest, messages))
       val txt = doc.text()
       assert(txt.contains("ENG"))
       assert(txt.contains("CYM"))
     }
 
     "honour timeoutEnabled = false (no timeout dialog meta tag)" in {
-      val doc = asDocument(view(title, timeoutEnabled = false)(mainContent)(fakeRequest, messages))
+      val doc = asDocument(view(title, timeoutEnabled = false)(mainContent)(using fakeRequest, messages))
       doc.select("meta[name=hmrc-timeout-dialog]").isEmpty mustBe true
     }
   }

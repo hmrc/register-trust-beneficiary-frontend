@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.individualBeneficiary
 
 import cats.data.EitherT
 import config.annotations.IndividualBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.{
   DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
 }
@@ -49,7 +49,7 @@ class DateOfBirthYesNoController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: DateOfBirthYesNoView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -79,7 +79,7 @@ class DateOfBirthYesNoController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, name, index))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, name, index))),
         value => {
           val result = for {
             updatedAnswers <- EitherT(Future.successful(request.userAnswers.set(DateOfBirthYesNoPage(index), value)))

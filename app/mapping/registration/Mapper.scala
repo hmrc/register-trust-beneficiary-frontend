@@ -27,7 +27,7 @@ trait Mapper[A, B <: Beneficiary] {
     override def path: JsPath = jsPath
   }
 
-  def build(userAnswers: UserAnswers)(implicit rds: Reads[B]): Option[List[A]] =
+  def build(userAnswers: UserAnswers)(using rds: Reads[B]): Option[List[A]] =
 
     userAnswers.get(Beneficiaries).getOrElse(List.empty) match {
       case Nil  => None

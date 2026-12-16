@@ -41,8 +41,8 @@ class IncomeYesNoViewSpec extends YesNoViewBehaviours {
 
     val view = viewFor[IncomeYesNoView](Some(userAnswers))
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, fakeDraftId, fullName, index)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, fakeDraftId, fullName, index)(using fakeRequest, messages)
 
     behave like dynamicTitlePage(applyView(form), messageKeyPrefix, name)
 

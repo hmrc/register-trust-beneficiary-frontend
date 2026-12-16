@@ -23,11 +23,11 @@ case class CharityBeneficiaryViewModel(label: Option[String], status: Status) ex
 
 object CharityBeneficiaryViewModel {
 
-  import play.api.libs.functional.syntax._
+  import play.api.libs.functional.syntax.*
 
-  implicit val reads: Reads[CharityBeneficiaryViewModel] = (
+  given reads: Reads[CharityBeneficiaryViewModel] = (
     (__ \ "name").readNullable[String] and
       (__ \ "status").readWithDefault[Status](Status.InProgress)
-  )(CharityBeneficiaryViewModel.apply _)
+  )(CharityBeneficiaryViewModel.apply)
 
 }

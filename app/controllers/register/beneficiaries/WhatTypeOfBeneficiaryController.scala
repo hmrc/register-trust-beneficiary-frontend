@@ -47,7 +47,7 @@ class WhatTypeOfBeneficiaryController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: WhatTypeOfBeneficiaryView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -77,7 +77,7 @@ class WhatTypeOfBeneficiaryController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(
               view(

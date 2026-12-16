@@ -26,37 +26,37 @@ import java.time.LocalDate
 
 trait ModelGenerators {
 
-  implicit lazy val arbitraryLocalDate: Arbitrary[LocalDate] =
+  given arbitraryLocalDate: Arbitrary[LocalDate] =
     Arbitrary {
       Gen.const(LocalDate.of(2010, 10, 10))
     }
 
-  implicit lazy val arbitraryWhatTypeOfBeneficiary: Arbitrary[WhatTypeOfBeneficiary] =
+  given arbitraryWhatTypeOfBeneficiary: Arbitrary[WhatTypeOfBeneficiary] =
     Arbitrary {
       Gen.oneOf(WhatTypeOfBeneficiary.values)
     }
 
-  implicit lazy val arbitraryAddABeneficiary: Arbitrary[AddABeneficiary] =
+  given arbitraryAddABeneficiary: Arbitrary[AddABeneficiary] =
     Arbitrary {
       Gen.oneOf(AddABeneficiary.values)
     }
 
-  implicit lazy val arbitraryCharityOrTrust: Arbitrary[CharityOrTrust] =
+  given arbitraryCharityOrTrust: Arbitrary[CharityOrTrust] =
     Arbitrary {
       Gen.oneOf(CharityOrTrust.values)
     }
 
-  implicit lazy val arbitraryCompanyOrEmploymentRelated: Arbitrary[CompanyOrEmploymentRelatedToAdd] =
+  given arbitraryCompanyOrEmploymentRelated: Arbitrary[CompanyOrEmploymentRelatedToAdd] =
     Arbitrary {
       Gen.oneOf(CompanyOrEmploymentRelatedToAdd.values)
     }
 
-  implicit lazy val arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
+  given arbitraryYesNoDontKnow: Arbitrary[YesNoDontKnow] =
     Arbitrary {
       Gen.oneOf(YesNoDontKnow.values)
     }
 
-  implicit lazy val arbitraryUkAddress: Arbitrary[UKAddress] =
+  given arbitraryUkAddress: Arbitrary[UKAddress] =
     Arbitrary {
       for {
         line1    <- arbitrary[String]
@@ -67,14 +67,14 @@ trait ModelGenerators {
       } yield UKAddress(line1, line2, Some(line3), Some(line4), postcode)
     }
 
-  implicit lazy val arbitraryInternationalAddress: Arbitrary[InternationalAddress] =
+  given arbitraryInternationalAddress: Arbitrary[InternationalAddress] =
     Arbitrary {
       for {
         str <- arbitrary[String]
       } yield InternationalAddress(str, str, Some(str), str)
     }
 
-  implicit lazy val arbitraryPassportOrIdCardDetails: Arbitrary[PassportOrIdCardDetails] =
+  given arbitraryPassportOrIdCardDetails: Arbitrary[PassportOrIdCardDetails] =
     Arbitrary {
       for {
         country    <- arbitrary[String]
@@ -83,7 +83,7 @@ trait ModelGenerators {
       } yield PassportOrIdCardDetails(country, cardNumber, expiryDate)
     }
 
-  implicit lazy val arbitraryFullName: Arbitrary[FullName] =
+  given arbitraryFullName: Arbitrary[FullName] =
     Arbitrary {
       for {
         str <- arbitrary[String]

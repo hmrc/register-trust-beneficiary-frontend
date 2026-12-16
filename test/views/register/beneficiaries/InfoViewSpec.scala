@@ -26,7 +26,7 @@ class InfoViewSpec extends ViewBehaviours {
     "a non-taxable trust" must {
 
       val view      = viewFor[InfoView](Some(emptyUserAnswers))
-      val applyView = view.apply(fakeDraftId, isTaxable = false)(fakeRequest, messages)
+      val applyView = view.apply(fakeDraftId, isTaxable = false)(using fakeRequest, messages)
 
       behave like normalPageTitleWithSectionSubheading(
         applyView,
@@ -77,7 +77,7 @@ class InfoViewSpec extends ViewBehaviours {
     "a taxable trust" must {
 
       val view      = viewFor[InfoView](Some(emptyUserAnswers))
-      val applyView = view.apply(fakeDraftId, isTaxable = true)(fakeRequest, messages)
+      val applyView = view.apply(fakeDraftId, isTaxable = true)(using fakeRequest, messages)
 
       behave like normalPageTitleWithSectionSubheading(
         applyView,

@@ -43,7 +43,7 @@ class NumberOfBeneficiariesController @Inject() (
   repository: RegistrationsRepository,
   @EmploymentRelatedBeneficiary navigator: Navigator,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

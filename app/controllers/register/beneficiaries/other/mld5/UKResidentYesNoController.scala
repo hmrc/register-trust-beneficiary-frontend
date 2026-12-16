@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.other.mld5
 
 import cats.data.EitherT
-import cats.implicits._
+import cats.implicits.*
 import config.annotations.OtherBeneficiary
 import controllers.actions.StandardActionSets
 import controllers.actions.register.other.DescriptionRequiredAction
@@ -45,7 +45,7 @@ class UKResidentYesNoController @Inject() (
   @OtherBeneficiary navigator: Navigator,
   descriptionAction: DescriptionRequiredAction,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className           = getClass.getSimpleName

@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.companyoremploymentrelated
 
 import cats.data.EitherT
-import controllers.actions._
+import controllers.actions.*
 import forms.CompanyOrEmploymentRelatedBeneficiaryTypeFormProvider
 import models.CompanyOrEmploymentRelatedToAdd
 import navigation.Navigator
@@ -43,7 +43,7 @@ class CompanyOrEmploymentRelatedController @Inject() (
   formProvider: CompanyOrEmploymentRelatedBeneficiaryTypeFormProvider,
   repository: RegistrationsRepository,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

@@ -1,33 +1,36 @@
 import play.sbt.routes.RoutesKeys
 import sbt.Def
+import uk.gov.hmrc.DefaultBuildSettings.targetJvm
 import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
 
-ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "2.13.18"
+ThisBuild / scalaVersion := "3.9.0"
+ThisBuild / majorVersion := 1
+ThisBuild / targetJvm := "jvm-21"
 
 lazy val microservice = Project("register-trust-beneficiary-frontend", file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
   .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(inConfig(Test)(testSettings) *)
-  .settings(
-    scalacOptions += "-Wconf:src=routes/.*:s",
-    scalacOptions += "-Wconf:cat=unused-imports&src=html/.*:s"
-  )
   .settings(CodeCoverageSettings())
   .settings(
-    RoutesKeys.routesImport += "models._",
+    RoutesKeys.routesImport += "models.*",
     TwirlKeys.templateImports ++= Seq(
       "play.twirl.api.HtmlFormat",
-      "play.twirl.api.HtmlFormat._",
-      "uk.gov.hmrc.govukfrontend.views.html.components._",
-      "uk.gov.hmrc.hmrcfrontend.views.html.helpers._",
-      "uk.gov.hmrc.hmrcfrontend.views.html.components._",
-      "views.ViewUtils._",
+      "play.twirl.api.HtmlFormat.*",
+      "uk.gov.hmrc.govukfrontend.views.html.components.*",
+      "uk.gov.hmrc.hmrcfrontend.views.html.helpers.*",
+      "uk.gov.hmrc.hmrcfrontend.views.html.components.*",
+      "views.ViewUtils.*",
       "models.Mode",
-      "controllers.routes._"
+      "controllers.routes.*"
     ),
     PlayKeys.playDefaultPort := 8837,
-    scalacOptions ++= Seq("-feature"),
+    scalacOptions ++= Seq(
+      "-feature",
+      "-Wconf:src=routes/.*:s",
+      "-Wconf:src=.*html&msg=unused import:s",
+      "-Wconf:msg=unused explicit parameter:s"
+    ),
     libraryDependencies ++= AppDependencies()
   )
 

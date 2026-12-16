@@ -15,10 +15,10 @@
  *@
 
 @import config.FrontendAppConfig
-@import resources._
+@import resources.*
 @import uk.gov.hmrc.hmrcfrontend.views.html.helpers.HmrcAccessibleAutocompleteCss
 @import uk.gov.hmrc.hmrcfrontend.views.html.helpers.HmrcAccessibleAutocompleteJavascript
-@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage._
+@import uk.gov.hmrc.hmrcfrontend.views.viewmodels.hmrcstandardpage.*
 @import uk.gov.hmrc.hmrcfrontend.views.html.helpers.HmrcStandardPage
 
 @this(
@@ -42,7 +42,7 @@
     timeoutEnabled: Boolean = true,
     canSignOut: Boolean = true,
     showBackLink: Boolean = false
-)(mainContent: Html)(implicit request: RequestHeader, messages: Messages)
+)(mainContent: Html)(using request: RequestHeader, messages: Messages)
 
 @headScripts = {
     @if(timeoutEnabled) {

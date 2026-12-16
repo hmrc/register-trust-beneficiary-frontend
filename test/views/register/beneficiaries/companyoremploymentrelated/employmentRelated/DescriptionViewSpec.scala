@@ -33,8 +33,8 @@ class DescriptionViewSpec extends QuestionViewBehaviours[Description] {
 
   "Description view" must {
 
-    def applyView(form: Form[_]): HtmlFormat.Appendable =
-      view.apply(form, index, draftId)(fakeRequest, messages)
+    def applyView(form: Form[?]): HtmlFormat.Appendable =
+      view.apply(form, index, draftId)(using fakeRequest, messages)
 
     behave like normalPageWithCaption(applyView(form), messageKeyPrefix)
 

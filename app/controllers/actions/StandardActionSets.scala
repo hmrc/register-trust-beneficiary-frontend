@@ -16,7 +16,7 @@
 
 package controllers.actions
 
-import controllers.actions.register._
+import controllers.actions.register.*
 import models.requests.RegistrationDataRequest
 import play.api.mvc.{ActionBuilder, AnyContent}
 

@@ -27,7 +27,7 @@ class TechnicalErrorViewSpec extends ViewBehaviours {
 
     val view = application.injector.instanceOf[TechnicalErrorView]
 
-    val applyView = view.apply()(fakeRequest, messages)
+    val applyView = view.apply()(using fakeRequest, messages)
 
     behave like normalPage(applyView, "serverError")
   }

@@ -26,7 +26,7 @@ import pages.register.beneficiaries.charityortrust.charity.{CharityInternational
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{GET, _}
+import play.api.test.Helpers.{GET, *}
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.charityortrust.charity.CharityInternationalAddressView
@@ -63,7 +63,7 @@ class CharityInternationalAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOption.options(), fakeDraftId, index, charityName)(request, messages).toString
+        view(form, countryOption.options(), fakeDraftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }
@@ -90,7 +90,7 @@ class CharityInternationalAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(previousAnswer), countryOption.options(), fakeDraftId, index, charityName)(
+        view(form.fill(previousAnswer), countryOption.options(), fakeDraftId, index, charityName)(using
           request,
           messages
         ).toString
@@ -148,7 +148,7 @@ class CharityInternationalAddressControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -176,7 +176,7 @@ class CharityInternationalAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOption.options(), fakeDraftId, index, charityName)(request, messages).toString
+        view(boundForm, countryOption.options(), fakeDraftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }

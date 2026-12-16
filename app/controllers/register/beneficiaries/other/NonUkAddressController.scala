@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.other
 
 import cats.data.EitherT
 import config.annotations.OtherBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.other.DescriptionRequiredAction
 import forms.InternationalAddressFormProvider
 import navigation.Navigator
@@ -46,7 +46,7 @@ class NonUkAddressController @Inject() (
   view: NonUkAddressView,
   val countryOptions: CountryOptionsNonUK,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

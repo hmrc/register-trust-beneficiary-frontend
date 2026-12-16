@@ -16,19 +16,19 @@
 
 package pages.register.beneficiaries
 
-import models.Status._
+import models.Status.*
 import models.core.pages.FullName
 import models.registration.pages.{CharityOrTrust, WhatTypeOfBeneficiary}
 import models.{CompanyOrEmploymentRelatedToAdd, Status, UserAnswers}
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.entitystatus._
+import pages.entitystatus.*
 import pages.register.beneficiaries.charityortrust.{CharityOrTrustPage, charity, trust}
 import pages.register.beneficiaries.companyoremploymentrelated.{
-  CompanyOrEmploymentRelatedPage, company, employmentRelated => large
+  CompanyOrEmploymentRelatedPage, company, employmentRelated as large
 }
-import pages.register.beneficiaries.{classofbeneficiaries => cob, individual => ind}
-import sections.beneficiaries._
+import pages.register.beneficiaries.{classofbeneficiaries as cob, individual as ind}
+import sections.beneficiaries.*
 
 class WhatTypeOfBeneficiaryPageSpec extends PageBehaviours {
 

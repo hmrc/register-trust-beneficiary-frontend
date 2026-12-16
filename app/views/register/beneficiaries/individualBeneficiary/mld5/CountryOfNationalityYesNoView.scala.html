@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.individualBeneficiary.mld5.routes._
+@import controllers.register.beneficiaries.individualBeneficiary.mld5.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, InputYesNo}
 
 @this(
@@ -25,7 +25,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], draftId: String, index: Int, name: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int, name: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("individualBeneficiary.5mld.countryOfNationalityYesNo.title")}",

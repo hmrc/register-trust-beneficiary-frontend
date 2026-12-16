@@ -25,7 +25,7 @@ import utils.Constants.GB
 
 final case class UKResidentYesNoPage(index: Int) extends QuestionPage[Boolean] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ OtherBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ OtherBeneficiaries.toString \ index \ toString
 
   override def toString: String = "ukResidentYesNo"
 

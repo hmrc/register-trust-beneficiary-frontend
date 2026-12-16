@@ -17,28 +17,28 @@
 package navigation
 
 import config.FrontendAppConfig
-import controllers.register.beneficiaries.charityortrust.charity.{routes => charityRoutes}
-import controllers.register.beneficiaries.charityortrust.trust.{routes => trustRoutes}
-import controllers.register.beneficiaries.charityortrust.{routes => charityortrustRoutes}
-import controllers.register.beneficiaries.classofbeneficiaries.{routes => classOfBeneficiariesRts}
-import controllers.register.beneficiaries.companyoremploymentrelated.company.{routes => companyRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => largeRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.{routes => companyOrEmploymentRelatedRoutes}
-import controllers.register.beneficiaries.individualBeneficiary.{routes => individualRts}
-import controllers.register.beneficiaries.other.{routes => otherRoutes}
-import models.CompanyOrEmploymentRelatedToAdd.{Company, _}
+import controllers.register.beneficiaries.charityortrust.charity.routes as charityRoutes
+import controllers.register.beneficiaries.charityortrust.routes as charityortrustRoutes
+import controllers.register.beneficiaries.charityortrust.trust.routes as trustRoutes
+import controllers.register.beneficiaries.classofbeneficiaries.routes as classOfBeneficiariesRts
+import controllers.register.beneficiaries.companyoremploymentrelated.company.routes as companyRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as largeRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.routes as companyOrEmploymentRelatedRoutes
+import controllers.register.beneficiaries.individualBeneficiary.routes as individualRts
+import controllers.register.beneficiaries.other.routes as otherRoutes
+import models.CompanyOrEmploymentRelatedToAdd.{Company, *}
 import models.registration.pages.CharityOrTrust.{Charity, Trust}
-import models.registration.pages.WhatTypeOfBeneficiary._
+import models.registration.pages.WhatTypeOfBeneficiary.*
 import models.registration.pages.{AddABeneficiary, WhatTypeOfBeneficiary}
 import models.{Beneficiaries, ReadableUserAnswers}
 import pages.Page
-import pages.register.beneficiaries._
+import pages.register.beneficiaries.*
 import pages.register.beneficiaries.charityortrust.CharityOrTrustPage
 import pages.register.beneficiaries.companyoremploymentrelated.CompanyOrEmploymentRelatedPage
 import play.api.mvc.Call
 import uk.gov.hmrc.http.HttpVerbs.GET
 import utils.Constants.MAX
-import viewmodels.addAnother._
+import viewmodels.addAnother.*
 
 import javax.inject.Inject
 

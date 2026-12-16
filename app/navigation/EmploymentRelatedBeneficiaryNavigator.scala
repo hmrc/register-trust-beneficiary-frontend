@@ -16,12 +16,12 @@
 
 package navigation
 
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => rts}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.{routes => mld5Rts}
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.routes as mld5Rts
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as rts
 import models.ReadableUserAnswers
 import pages.Page
-import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated._
-import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5._
+import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.*
+import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.*
 import play.api.mvc.Call
 
 class EmploymentRelatedBeneficiaryNavigator extends Navigator {

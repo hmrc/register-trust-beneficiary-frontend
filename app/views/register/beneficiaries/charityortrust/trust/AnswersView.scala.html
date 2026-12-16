@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.charityortrust.trust.routes._
+@import controllers.register.beneficiaries.charityortrust.trust.routes.*
 @import viewmodels.{AnswerSection, RepeaterAnswerSection, Section}
 @import utils.SectionFormatter.formatSections
 @import views.html.components.{SubmitButton, Heading}
@@ -27,7 +27,7 @@
     formHelper: FormWithCSRF
 )
 
-@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(implicit request: Request[_], messages: Messages)
+@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = messages("trustBeneficiaryAnswers.title"),

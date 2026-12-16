@@ -23,7 +23,7 @@ import sections.beneficiaries.{Beneficiaries, ClassOfBeneficiaries}
 
 final case class ClassBeneficiaryStatus(index: Int) extends QuestionPage[Status] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ ClassOfBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ ClassOfBeneficiaries.toString \ index \ toString
 
   override def toString: String = "status"
 }

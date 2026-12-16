@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.charityortrust.charity
 
 import cats.data.EitherT
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.charity.NameRequiredAction
 import models.Status.Completed
 import pages.entitystatus.CharityBeneficiaryStatus
@@ -42,7 +42,7 @@ class CharityAnswersController @Inject() (
   view: CharityAnswersView,
   printHelper: CharityBeneficiaryPrintHelper,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

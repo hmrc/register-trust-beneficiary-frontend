@@ -25,7 +25,7 @@ import pages.register.beneficiaries.charityortrust.trust.NamePage
 import play.api.data.Form
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.{RemoveIndexView, TechnicalErrorView}
 
 class RemoveTrustBeneficiaryControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
@@ -57,7 +57,10 @@ class RemoveTrustBeneficiaryControllerSpec extends SpecBase with ScalaCheckPrope
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(messagesPrefix, form, index, fakeDraftId, "the trust beneficiary", formRoute)(request, messages).toString
+          view(messagesPrefix, form, index, fakeDraftId, "the trust beneficiary", formRoute)(using
+            request,
+            messages
+          ).toString
 
         application.stop()
       }
@@ -80,7 +83,7 @@ class RemoveTrustBeneficiaryControllerSpec extends SpecBase with ScalaCheckPrope
 
         status(result) mustEqual OK
 
-        contentAsString(result) mustEqual view(messagesPrefix, form, index, fakeDraftId, "Trust Ltd", formRoute)(
+        contentAsString(result) mustEqual view(messagesPrefix, form, index, fakeDraftId, "Trust Ltd", formRoute)(using
           request,
           messages
         ).toString
@@ -135,7 +138,7 @@ class RemoveTrustBeneficiaryControllerSpec extends SpecBase with ScalaCheckPrope
       val errorPage = app.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -159,7 +162,7 @@ class RemoveTrustBeneficiaryControllerSpec extends SpecBase with ScalaCheckPrope
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(messagesPrefix, boundForm, index, fakeDraftId, "Trust Ltd", formRoute)(request, messages).toString
+        view(messagesPrefix, boundForm, index, fakeDraftId, "Trust Ltd", formRoute)(using request, messages).toString
 
       application.stop()
     }

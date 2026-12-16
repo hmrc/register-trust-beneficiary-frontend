@@ -28,7 +28,7 @@ import pages.register.beneficiaries.companyoremploymentrelated.company.mld5.Coun
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.auth.core.{AffinityGroup, Enrolment, Enrolments}
 import views.html.register.beneficiaries.companyoremploymentrelated.company.mld5.CountryOfResidenceYesNoView
 import views.html.{PageNotFoundView, TechnicalErrorView}
@@ -62,7 +62,7 @@ class CountryOfResidenceYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, draftId, index, trustName)(request, messages).toString
+        view(form, draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -86,7 +86,7 @@ class CountryOfResidenceYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), draftId, index, trustName)(request, messages).toString
+        view(form.fill(true), draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -139,7 +139,7 @@ class CountryOfResidenceYesNoControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -165,7 +165,7 @@ class CountryOfResidenceYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, draftId, index, trustName)(request, messages).toString
+        view(boundForm, draftId, index, trustName)(using request, messages).toString
 
       application.stop()
     }
@@ -220,10 +220,10 @@ class CountryOfResidenceYesNoControllerSpec extends SpecBase {
       val beneficiaryNameRequest = BeneficiaryNameRequest(registrationDataRequest, "beneficiaryName")
       val index                  = 0
 
-      val result = controller.handlePageLoad(index, "draftId")(beneficiaryNameRequest)
+      val result = controller.handlePageLoad(index, "draftId")(using beneficiaryNameRequest)
 
       status(result) mustEqual NOT_FOUND
-      contentAsString(result) mustEqual pageNotFoundView()(fakeRequest, messages).toString()
+      contentAsString(result) mustEqual pageNotFoundView()(using fakeRequest, messages).toString()
     }
 
   }

@@ -18,15 +18,15 @@ package controllers.register.beneficiaries.companyoremploymentrelated.employment
 
 import cats.data.EitherT
 import config.annotations.EmploymentRelatedBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.employmentRelated.NameRequiredAction
 import forms.YesNoFormProvider
 import navigation.Navigator
 import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.CountryOfResidenceInTheUkYesNoPage
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.TechnicalErrorView
@@ -44,7 +44,7 @@ class CountryOfResidenceInTheUkYesNoController @Inject() (
   repository: RegistrationsRepository,
   nameAction: NameRequiredAction,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

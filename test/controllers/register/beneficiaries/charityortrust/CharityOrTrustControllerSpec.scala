@@ -24,7 +24,7 @@ import models.registration.pages.CharityOrTrust.Charity
 import pages.register.beneficiaries.charityortrust.CharityOrTrustPage
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.charityortrust.CharityOrTrustView
 
@@ -52,7 +52,7 @@ class CharityOrTrustControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, draftId)(request, messages).toString
+        view(form, draftId)(using request, messages).toString
 
       application.stop()
     }
@@ -72,7 +72,7 @@ class CharityOrTrustControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), draftId)(request, messages).toString
+        view(form.fill(validAnswer), draftId)(using request, messages).toString
 
       application.stop()
     }
@@ -110,7 +110,7 @@ class CharityOrTrustControllerSpec extends SpecBase {
       val errorPage = app.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -132,7 +132,7 @@ class CharityOrTrustControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, draftId)(request, messages).toString
+        view(boundForm, draftId)(using request, messages).toString
 
       application.stop()
     }

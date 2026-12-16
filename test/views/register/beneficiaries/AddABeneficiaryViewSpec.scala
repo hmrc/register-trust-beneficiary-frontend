@@ -48,18 +48,18 @@ class AddABeneficiaryViewSpec extends OptionsViewBehaviours with TabularDataView
 
   val view: AddABeneficiaryView = viewFor[AddABeneficiaryView](Some(emptyUserAnswers))
 
-  def applyView(form: Form[_]): HtmlFormat.Appendable =
-    view.apply(form, fakeDraftId, Nil, Nil, "Add a beneficiary", Nil)(fakeRequest, messages)
+  def applyView(form: Form[?]): HtmlFormat.Appendable =
+    view.apply(form, fakeDraftId, Nil, Nil, "Add a beneficiary", Nil)(using fakeRequest, messages)
 
   def applyView(
-    form: Form[_],
+    form: Form[?],
     inProgressBeneficiaries: Seq[AddRow],
     completeBeneficiaries: Seq[AddRow],
     count: Int,
     maxedOut: List[String]
   ): HtmlFormat.Appendable = {
     val title = if (count > 1) s"You have added $count beneficiaries" else "You have added 1 beneficiary"
-    view.apply(form, fakeDraftId, inProgressBeneficiaries, completeBeneficiaries, title, maxedOut)(
+    view.apply(form, fakeDraftId, inProgressBeneficiaries, completeBeneficiaries, title, maxedOut)(using
       fakeRequest,
       messages
     )

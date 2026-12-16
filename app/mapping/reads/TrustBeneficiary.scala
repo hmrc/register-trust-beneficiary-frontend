@@ -29,5 +29,5 @@ final case class TrustBeneficiary(
 ) extends OrgBeneficiaryWithAddress
 
 object TrustBeneficiary {
-  implicit val format: Format[TrustBeneficiary] = Json.format[TrustBeneficiary]
+  given format: Format[TrustBeneficiary] = Json.format[TrustBeneficiary]
 }

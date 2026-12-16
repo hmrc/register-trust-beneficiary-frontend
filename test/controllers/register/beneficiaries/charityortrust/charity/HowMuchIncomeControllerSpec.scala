@@ -25,7 +25,7 @@ import pages.register.beneficiaries.charityortrust.charity.{CharityNamePage, How
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers.{route, _}
+import play.api.test.Helpers.{route, *}
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.charityortrust.charity.HowMuchIncomeView
 
@@ -58,7 +58,7 @@ class HowMuchIncomeControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, charityName)(request, messages).toString
+        view(form, fakeDraftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }
@@ -82,7 +82,7 @@ class HowMuchIncomeControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeDraftId, index, charityName)(request, messages).toString
+        view(form.fill(validAnswer), fakeDraftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }
@@ -136,7 +136,7 @@ class HowMuchIncomeControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -162,7 +162,7 @@ class HowMuchIncomeControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, charityName)(request, messages).toString
+        view(boundForm, fakeDraftId, index, charityName)(using request, messages).toString
 
       application.stop()
     }

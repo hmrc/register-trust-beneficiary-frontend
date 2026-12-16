@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.charityortrust.trust
 
 import controllers.RemoveIndexController
-import controllers.actions._
+import controllers.actions.*
 import forms.RemoveIndexFormProvider
 import models.requests.RegistrationDataRequest
 import pages.QuestionPage
@@ -27,8 +27,8 @@ import play.api.mvc.{ActionBuilder, AnyContent, Call, MessagesControllerComponen
 import queries.{RemoveTrustBeneficiaryQuery, Settable}
 import repositories.RegistrationsRepository
 import views.html.{RemoveIndexView, TechnicalErrorView}
-import javax.inject.Inject
 
+import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class RemoveTrustBeneficiaryController @Inject() (
@@ -39,7 +39,7 @@ class RemoveTrustBeneficiaryController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   val removeView: RemoveIndexView,
   val technicalErrorView: TechnicalErrorView
-)(implicit executionContext: ExecutionContext)
+)(using executionContext: ExecutionContext)
     extends RemoveIndexController {
 
   val ec: ExecutionContext = executionContext
@@ -57,9 +57,9 @@ class RemoveTrustBeneficiaryController @Inject() (
   override def formRoute(draftId: String, index: Int): Call =
     routes.RemoveTrustBeneficiaryController.onSubmit(index, draftId)
 
-  override def removeQuery(index: Int): Settable[_] = RemoveTrustBeneficiaryQuery(index)
+  override def removeQuery(index: Int): Settable[?] = RemoveTrustBeneficiaryQuery(index)
 
-  override def content(index: Int)(implicit request: RegistrationDataRequest[AnyContent]): String =
+  override def content(index: Int)(using request: RegistrationDataRequest[AnyContent]): String =
     request.userAnswers.get(page(index)).getOrElse(Messages(s"$messagesPrefix.default"))
 
 }

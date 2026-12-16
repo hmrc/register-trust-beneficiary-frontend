@@ -17,11 +17,11 @@
 package utils.answers
 
 import base.SpecBase
-import controllers.register.beneficiaries.charityortrust.charity.mld5.routes._
-import controllers.register.beneficiaries.charityortrust.charity.routes._
+import controllers.register.beneficiaries.charityortrust.charity.mld5.routes.*
+import controllers.register.beneficiaries.charityortrust.charity.routes.*
 import models.core.pages.{InternationalAddress, UKAddress}
-import pages.register.beneficiaries.charityortrust.charity._
-import pages.register.beneficiaries.charityortrust.charity.mld5._
+import pages.register.beneficiaries.charityortrust.charity.*
+import pages.register.beneficiaries.charityortrust.charity.mld5.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

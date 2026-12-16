@@ -20,7 +20,7 @@ import base.SpecBase
 import models.RegistrationSubmission.AnswerSection
 import models.Status.Completed
 import models.UserAnswers
-import pages.entitystatus._
+import pages.entitystatus.*
 
 class SubmissionSetFactorySpec extends SpecBase {
 

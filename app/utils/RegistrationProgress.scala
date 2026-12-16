@@ -16,13 +16,13 @@
 
 package utils
 
-import models.registration.pages._
+import models.registration.pages.*
 import models.{ReadableUserAnswers, Status}
 import pages.QuestionPage
 import pages.register.beneficiaries.AddABeneficiaryPage
 import play.api.libs.json.Reads
-import sections.beneficiaries._
-import viewmodels.addAnother._
+import sections.beneficiaries.*
+import viewmodels.addAnother.*
 
 class RegistrationProgress {
 
@@ -62,7 +62,7 @@ class RegistrationProgress {
     def apply(userAnswers: ReadableUserAnswers): Boolean
   }
 
-  sealed class ListIsComplete[T <: ViewModel](section: QuestionPage[List[T]])(implicit reads: Reads[T])
+  sealed class ListIsComplete[T <: ViewModel](section: QuestionPage[List[T]])(using reads: Reads[T])
       extends IsComplete {
 
     override def apply(userAnswers: ReadableUserAnswers): Boolean =

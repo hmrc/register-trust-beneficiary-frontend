@@ -23,11 +23,11 @@ case class TrustBeneficiaryViewModel(label: Option[String], status: Status) exte
 
 object TrustBeneficiaryViewModel {
 
-  import play.api.libs.functional.syntax._
+  import play.api.libs.functional.syntax.*
 
-  implicit val reads: Reads[TrustBeneficiaryViewModel] = (
+  given reads: Reads[TrustBeneficiaryViewModel] = (
     (__ \ "name").readNullable[String] and
       (__ \ "status").readWithDefault[Status](Status.InProgress)
-  )(TrustBeneficiaryViewModel.apply _)
+  )(TrustBeneficiaryViewModel.apply)
 
 }

@@ -24,7 +24,7 @@ import pages.register.beneficiaries.WhatTypeOfBeneficiaryPage
 import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescriptionPage
 import play.api.data.Form
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import viewmodels.RadioOption
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.WhatTypeOfBeneficiaryView
@@ -64,7 +64,7 @@ class WhatTypeOfBeneficiaryControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, beneficiaryAdded = false, defaultOptions)(request, messages).toString
+        view(form, fakeDraftId, beneficiaryAdded = false, defaultOptions)(using request, messages).toString
 
       application.stop()
     }
@@ -83,7 +83,7 @@ class WhatTypeOfBeneficiaryControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, beneficiaryAdded = true, defaultOptions)(request, messages).toString
+        view(form, fakeDraftId, beneficiaryAdded = true, defaultOptions)(using request, messages).toString
 
       application.stop()
     }
@@ -103,7 +103,10 @@ class WhatTypeOfBeneficiaryControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(validAnswer), fakeDraftId, beneficiaryAdded = false, defaultOptions)(request, messages).toString
+        view(form.fill(validAnswer), fakeDraftId, beneficiaryAdded = false, defaultOptions)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }
@@ -142,7 +145,7 @@ class WhatTypeOfBeneficiaryControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -164,7 +167,7 @@ class WhatTypeOfBeneficiaryControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, beneficiaryAdded = false, defaultOptions)(request, messages).toString
+        view(boundForm, fakeDraftId, beneficiaryAdded = false, defaultOptions)(using request, messages).toString
 
       application.stop()
     }

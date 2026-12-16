@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.classofbeneficiaries.routes._
+@import controllers.register.beneficiaries.classofbeneficiaries.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, InputTextCharacterCount}
 
 @this(
@@ -25,7 +25,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], draftId: String, index: Int)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("classBeneficiaryDescription.title")}",

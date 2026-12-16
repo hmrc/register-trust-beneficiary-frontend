@@ -22,8 +22,8 @@ import models.core.pages.{InternationalAddress, UKAddress}
 import models.{AddressType, OtherType}
 import org.scalatest.OptionValues
 import pages.register.beneficiaries.companyoremploymentrelated.company.mld5.CountryOfResidenceInTheUkYesNoPage
-import pages.register.beneficiaries.other._
-import pages.register.beneficiaries.other.mld5._
+import pages.register.beneficiaries.other.*
+import pages.register.beneficiaries.other.mld5.*
 import utils.Constants.GB
 
 class OtherBeneficiaryMapperSpec extends SpecBase with OptionValues with Generators {

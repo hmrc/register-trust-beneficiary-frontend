@@ -18,7 +18,7 @@ package controllers.register.beneficiaries
 
 import base.SpecBase
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.register.beneficiaries.InfoView
 
 class InfoControllerSpec extends SpecBase {
@@ -38,7 +38,7 @@ class InfoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(fakeDraftId, isTaxable = true)(request, messages).toString
+        view(fakeDraftId, isTaxable = true)(using request, messages).toString
 
       application.stop()
     }

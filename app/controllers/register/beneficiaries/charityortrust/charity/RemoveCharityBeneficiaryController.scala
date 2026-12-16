@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.charityortrust.charity
 
 import controllers.RemoveIndexController
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.{
   DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
 }
@@ -30,8 +30,8 @@ import play.api.mvc.{ActionBuilder, AnyContent, Call, MessagesControllerComponen
 import queries.{RemoveCharityBeneficiaryQuery, Settable}
 import repositories.RegistrationsRepository
 import views.html.{RemoveIndexView, TechnicalErrorView}
-import javax.inject.Inject
 
+import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class RemoveCharityBeneficiaryController @Inject() (
@@ -45,7 +45,7 @@ class RemoveCharityBeneficiaryController @Inject() (
   val removeView: RemoveIndexView,
   require: RequiredAnswerActionProvider,
   val technicalErrorView: TechnicalErrorView
-)(implicit executionContext: ExecutionContext)
+)(using executionContext: ExecutionContext)
     extends RemoveIndexController {
 
   val ec: ExecutionContext = executionContext
@@ -63,9 +63,9 @@ class RemoveCharityBeneficiaryController @Inject() (
   override def formRoute(draftId: String, index: Int): Call =
     routes.RemoveCharityBeneficiaryController.onSubmit(index, draftId)
 
-  override def removeQuery(index: Int): Settable[_] = RemoveCharityBeneficiaryQuery(index)
+  override def removeQuery(index: Int): Settable[?] = RemoveCharityBeneficiaryQuery(index)
 
-  override def content(index: Int)(implicit request: RegistrationDataRequest[AnyContent]): String =
+  override def content(index: Int)(using request: RegistrationDataRequest[AnyContent]): String =
     request.userAnswers.get(page(index)).getOrElse(Messages(s"$messagesPrefix.default"))
 
 }

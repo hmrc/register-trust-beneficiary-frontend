@@ -17,10 +17,10 @@
 package utils.print
 
 import com.google.inject.Inject
-import controllers.register.beneficiaries.other.routes._
-import controllers.register.beneficiaries.other.mld5.routes._
+import controllers.register.beneficiaries.other.mld5.routes.*
+import controllers.register.beneficiaries.other.routes.*
 import models.UserAnswers
-import pages.register.beneficiaries.other._
+import pages.register.beneficiaries.other.*
 import pages.register.beneficiaries.other.mld5.{
   CountryOfResidencePage, CountryOfResidenceYesNoPage, UKResidentYesNoPage
 }
@@ -31,7 +31,7 @@ class OtherBeneficiaryPrintHelper @Inject() (answerRowConverter: AnswerRowConver
 
   override val beneficiaryType: String = "otherBeneficiary"
 
-  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(implicit
+  override def answers(userAnswers: UserAnswers, name: String, index: Int, draftId: String)(using
     messages: Messages
   ): Seq[AnswerRow] = {
     val bound: answerRowConverter.Bound = answerRowConverter.bind(userAnswers, name)

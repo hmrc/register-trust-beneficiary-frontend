@@ -17,11 +17,11 @@
 package models
 
 import base.SpecBase
-import models.Status._
+import models.Status.*
 import models.core.pages.FullName
 import models.registration.pages.WhatTypeOfBeneficiary
 import viewmodels.RadioOption
-import viewmodels.addAnother._
+import viewmodels.addAnother.*
 
 class BeneficiariesSpec extends SpecBase {
 

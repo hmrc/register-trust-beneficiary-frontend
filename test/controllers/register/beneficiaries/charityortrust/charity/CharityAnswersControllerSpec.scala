@@ -27,11 +27,11 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
 import pages.entitystatus.CharityBeneficiaryStatus
 import pages.register.beneficiaries.WhatTypeOfBeneficiaryPage
-import pages.register.beneficiaries.charityortrust._
-import pages.register.beneficiaries.charityortrust.charity._
+import pages.register.beneficiaries.charityortrust.*
+import pages.register.beneficiaries.charityortrust.charity.*
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.print.CharityBeneficiaryPrintHelper
 import viewmodels.AnswerSection
 import views.html.TechnicalErrorView
@@ -59,7 +59,7 @@ class CharityAnswersControllerSpec extends SpecBase {
 
       val fakeAnswerSection: AnswerSection = AnswerSection()
 
-      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(any()))
+      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(using any()))
         .thenReturn(fakeAnswerSection)
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -75,7 +75,7 @@ class CharityAnswersControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(Seq(fakeAnswerSection), index, fakeDraftId)(request, messages).toString
+        view(Seq(fakeAnswerSection), index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }
@@ -95,7 +95,7 @@ class CharityAnswersControllerSpec extends SpecBase {
         controllers.register.beneficiaries.routes.AddABeneficiaryController.onPageLoad(fakeDraftId).url
 
       val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-      verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+      verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
       uaCaptor.getValue.get(CharityBeneficiaryStatus(index)).get mustBe Completed
 
       application.stop()
@@ -115,7 +115,7 @@ class CharityAnswersControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
