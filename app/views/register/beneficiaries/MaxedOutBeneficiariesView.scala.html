@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.routes._
+@import controllers.register.beneficiaries.routes.*
 @import models.registration.pages.AddABeneficiary
 @import viewmodels.AddRow
 @import viewmodels.RadioOption
@@ -31,7 +31,7 @@
 @(draftId: String,
     inProgressBeneficiaries: Seq[AddRow],
     completeBeneficiaries: Seq[AddRow],
-    heading: String)(implicit request: Request[_], messages: Messages)
+    heading: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = heading,

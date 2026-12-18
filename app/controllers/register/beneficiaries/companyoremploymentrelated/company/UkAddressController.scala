@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.companyoremploymentrelated.company
 
 import cats.data.EitherT
 import config.annotations.CompanyBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.company.NameRequiredAction
 import forms.UKAddressFormProvider
 import models.core.pages.UKAddress
@@ -46,7 +46,7 @@ class UkAddressController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: UkAddressView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className             = getClass.getSimpleName

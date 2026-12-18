@@ -26,7 +26,7 @@ import pages.register.beneficiaries.individual.{IDCardDetailsYesNoPage, NamePage
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import uk.gov.hmrc.http.HttpVerbs.GET
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.individualBeneficiary.IDCardDetailsYesNoView
@@ -59,7 +59,7 @@ class IDCardDetailsYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, index, fullName)(request, messages).toString
+        view(form, fakeDraftId, index, fullName)(using request, messages).toString
 
       application.stop()
     }
@@ -83,7 +83,7 @@ class IDCardDetailsYesNoControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(true), fakeDraftId, index, fullName)(request, messages).toString
+        view(form.fill(true), fakeDraftId, index, fullName)(using request, messages).toString
 
       application.stop()
     }
@@ -134,7 +134,7 @@ class IDCardDetailsYesNoControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -158,7 +158,7 @@ class IDCardDetailsYesNoControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, index, fullName)(request, messages).toString
+        view(boundForm, fakeDraftId, index, fullName)(using request, messages).toString
 
       application.stop()
     }

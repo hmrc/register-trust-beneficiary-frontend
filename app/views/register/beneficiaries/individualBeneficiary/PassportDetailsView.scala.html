@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.individualBeneficiary.routes._
+@import controllers.register.beneficiaries.individualBeneficiary.routes.*
 @import utils.InputOption
 @import models.core.pages.FullName
 @import views.html.components.{ErrorSummary, SubmitButton, InputSelect, Heading, InputText, InputDate}
@@ -30,7 +30,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], countryOptions:Seq[InputOption], draftId: String, index: Int, name: FullName)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], countryOptions:Seq[InputOption], draftId: String, index: Int, name: FullName)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("individualBeneficiaryPassportDetails.title")}",

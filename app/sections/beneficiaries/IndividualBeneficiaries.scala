@@ -22,7 +22,7 @@ import viewmodels.addAnother.IndividualBeneficiaryViewModel
 
 case object IndividualBeneficiaries extends QuestionPage[List[IndividualBeneficiaryViewModel]] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ toString
 
   override def toString: String = "individualBeneficiaries"
 

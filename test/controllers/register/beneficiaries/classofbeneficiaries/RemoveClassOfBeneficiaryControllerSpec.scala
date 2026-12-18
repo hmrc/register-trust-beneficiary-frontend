@@ -25,7 +25,7 @@ import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescrip
 import play.api.data.Form
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.{RemoveIndexView, TechnicalErrorView}
 
 class RemoveClassOfBeneficiaryControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
@@ -65,7 +65,7 @@ class RemoveClassOfBeneficiaryControllerSpec extends SpecBase with ScalaCheckPro
           fakeDraftId,
           "the class of beneficiaries",
           formRoute
-        )(request, messages).toString
+        )(using request, messages).toString
 
         application.stop()
       }
@@ -88,7 +88,7 @@ class RemoveClassOfBeneficiaryControllerSpec extends SpecBase with ScalaCheckPro
 
         status(result) mustEqual OK
 
-        contentAsString(result) mustEqual view(messagesPrefix, form, index, fakeDraftId, content, formRoute)(
+        contentAsString(result) mustEqual view(messagesPrefix, form, index, fakeDraftId, content, formRoute)(using
           request,
           messages
         ).toString
@@ -146,7 +146,7 @@ class RemoveClassOfBeneficiaryControllerSpec extends SpecBase with ScalaCheckPro
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -172,7 +172,7 @@ class RemoveClassOfBeneficiaryControllerSpec extends SpecBase with ScalaCheckPro
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(messagesPrefix, boundForm, index, fakeDraftId, content, formRoute)(request, messages).toString
+        view(messagesPrefix, boundForm, index, fakeDraftId, content, formRoute)(using request, messages).toString
 
       application.stop()
     }

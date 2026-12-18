@@ -24,9 +24,10 @@ import play.api.mvc.ActionTransformer
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class DescriptionRequiredActionAction @Inject() (index: Int)(implicit
-  val executionContext: ExecutionContext,
-  val messagesApi: MessagesApi
+class DescriptionRequiredActionAction(
+  index: Int,
+  override protected val executionContext: ExecutionContext,
+  override val messagesApi: MessagesApi
 ) extends ActionTransformer[RegistrationDataRequest, DescriptionRequest] with I18nSupport {
 
   override protected def transform[A](request: RegistrationDataRequest[A]): Future[DescriptionRequest[A]] =
@@ -35,14 +36,21 @@ class DescriptionRequiredActionAction @Inject() (index: Int)(implicit
   private def getDescription[A](request: RegistrationDataRequest[A]): String =
     request.userAnswers.get(DescriptionPage(index)) match {
       case Some(description) => description
-      case None              => request.messages(messagesApi)("otherBeneficiary.description.default")
+      case None              => request.messages(using messagesApi)("otherBeneficiary.description.default")
     }
 
 }
 
-class DescriptionRequiredAction @Inject() ()(implicit
-  val executionContext: ExecutionContext,
-  val messagesApi: MessagesApi
+class DescriptionRequiredAction @Inject() (
+  executionContext: ExecutionContext,
+  messagesApi: MessagesApi
 ) {
-  def apply(index: Int): DescriptionRequiredActionAction = new DescriptionRequiredActionAction(index)
+
+  def apply(index: Int): DescriptionRequiredActionAction =
+    new DescriptionRequiredActionAction(
+      index,
+      executionContext,
+      messagesApi
+    )
+
 }

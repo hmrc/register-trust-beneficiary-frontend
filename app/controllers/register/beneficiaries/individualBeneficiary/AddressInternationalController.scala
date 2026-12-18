@@ -54,7 +54,7 @@ class AddressInternationalController @Inject() (
   view: AddressInternationalView,
   val countryOptions: CountryOptionsNonUK,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -85,7 +85,7 @@ class AddressInternationalController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, countryOptions.options(), index, draftId, name.toString))),
         value => {
           val result = for {

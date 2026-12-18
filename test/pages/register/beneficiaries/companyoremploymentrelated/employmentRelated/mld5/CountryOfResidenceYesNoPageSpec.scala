@@ -19,7 +19,7 @@ package pages.register.beneficiaries.companyoremploymentrelated.employmentRelate
 import models.UserAnswers
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import utils.Constants._
+import utils.Constants.*
 
 class CountryOfResidenceYesNoPageSpec extends PageBehaviours {
 

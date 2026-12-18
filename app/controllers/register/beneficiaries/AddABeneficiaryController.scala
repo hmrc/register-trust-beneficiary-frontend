@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries
 
 import cats.data.EitherT
-import cats.implicits._
+import cats.implicits.*
 import config.FrontendAppConfig
 import controllers.actions.register.{
   DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
@@ -39,7 +39,7 @@ import pages.register.beneficiaries.{AddABeneficiaryPage, AddABeneficiaryYesNoPa
 import play.api.Logging
 import play.api.data.Form
 import play.api.i18n.{I18nSupport, Messages, MessagesApi, MessagesProvider}
-import play.api.mvc._
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import sections.beneficiaries.IndividualBeneficiaries
 import services.TrustsStoreService
@@ -71,7 +71,7 @@ class AddABeneficiaryController @Inject() (
   trustsStoreService: TrustsStoreService,
   registrationProgress: RegistrationProgress,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with Logging with I18nSupport {
 
   private val className = getClass.getSimpleName
@@ -83,13 +83,13 @@ class AddABeneficiaryController @Inject() (
   private def routes(draftId: String): ActionBuilder[RegistrationDataRequest, AnyContent] =
     identify andThen getData(draftId) andThen requireData
 
-  private def heading(count: Int)(implicit mp: MessagesProvider): String =
+  private def heading(count: Int)(using mp: MessagesProvider): String =
     count match {
       case x if x <= 1 => Messages("addABeneficiary.heading")
       case _           => Messages("addABeneficiary.count.heading", count)
     }
 
-  private def setTaskStatus(draftId: String, userAnswers: UserAnswers, action: AddABeneficiary)(implicit
+  private def setTaskStatus(draftId: String, userAnswers: UserAnswers, action: AddABeneficiary)(using
     hc: HeaderCarrier
   ): TrustEnvelope[Boolean] = {
     val status = (action, registrationProgress.beneficiariesStatus(userAnswers)) match {
@@ -99,9 +99,7 @@ class AddABeneficiaryController @Inject() (
     setTaskStatus(draftId, status)
   }
 
-  private def setTaskStatus(draftId: String, taskStatus: TaskStatus)(implicit
-    hc: HeaderCarrier
-  ): TrustEnvelope[Boolean] =
+  private def setTaskStatus(draftId: String, taskStatus: TaskStatus)(using hc: HeaderCarrier): TrustEnvelope[Boolean] =
     trustsStoreService.updateTaskStatus(draftId, taskStatus)
 
   def onPageLoad(draftId: String): Action[AnyContent] = routes(draftId).async { implicit request =>
@@ -171,7 +169,7 @@ class AddABeneficiaryController @Inject() (
     yesNoForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(
             BadRequest(yesNoView(formWithErrors, draftId))
           ),
@@ -191,7 +189,7 @@ class AddABeneficiaryController @Inject() (
     addAnotherForm
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => {
+        (formWithErrors: Form[?]) => {
           val rows = new AddABeneficiaryViewHelper(request.userAnswers, draftId).rows
 
           val listOfMaxed = request.userAnswers.beneficiaries.maxedOutOptions.map(_.messageKey)
@@ -224,8 +222,8 @@ class AddABeneficiaryController @Inject() (
     handleResponse(result, methodName = "submitComplete", sessionId = request.sessionId)
   }
 
-  private def handleResponse(result: EitherT[Future, TrustErrors, Result], methodName: String, sessionId: String)(
-    implicit request: Request[AnyContent]
+  private def handleResponse(result: EitherT[Future, TrustErrors, Result], methodName: String, sessionId: String)(using
+    request: Request[AnyContent]
   ): Future[Result] =
     result.value.map {
       case Right(call) => call

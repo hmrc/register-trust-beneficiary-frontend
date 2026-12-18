@@ -17,13 +17,13 @@
 package navigation
 
 import base.SpecBase
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.{routes => mld5Rts}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => rts}
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.routes as mld5Rts
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as rts
 import generators.Generators
 import models.UserAnswers
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated._
+import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.*
 import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.{
   CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
 }

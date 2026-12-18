@@ -17,13 +17,13 @@
 package navigation
 
 import base.SpecBase
-import controllers.register.beneficiaries.individualBeneficiary.mld5.routes._
-import controllers.register.beneficiaries.individualBeneficiary.routes._
-import models.registration.pages.KindOfTrust._
+import controllers.register.beneficiaries.individualBeneficiary.mld5.routes.*
+import controllers.register.beneficiaries.individualBeneficiary.routes.*
+import models.registration.pages.KindOfTrust.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
 import pages.register.KindOfTrustPage
-import pages.register.beneficiaries.individual._
-import pages.register.beneficiaries.individual.mld5._
+import pages.register.beneficiaries.individual.*
+import pages.register.beneficiaries.individual.mld5.*
 import utils.Constants.ES
 
 class IndividualBeneficiaryNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {

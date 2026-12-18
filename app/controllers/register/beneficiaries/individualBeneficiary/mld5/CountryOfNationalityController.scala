@@ -48,7 +48,7 @@ class CountryOfNationalityController @Inject() (
   view: CountryOfNationalityView,
   val countryOptions: CountryOptionsNonUK,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -70,7 +70,7 @@ class CountryOfNationalityController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(
               BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, request.beneficiaryName))
             ),

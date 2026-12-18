@@ -37,15 +37,15 @@ trait Mocked extends MockitoSugar {
   ): RegistrationsRepository = {
     when(
       mockRegistrationsRepository
-        .get(any())(any())
+        .get(any())(using any())
     ).thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(getResult)))
 
     when(
       mockRegistrationsRepository
-        .set(any())(any(), any())
+        .set(any())(using any(), any())
     ).thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(setResult)))
 
-    when(mockRegistrationsRepository.getSettlorsAnswers(any())(any()))
+    when(mockRegistrationsRepository.getSettlorsAnswers(any())(using any()))
       .thenReturn(
         EitherT[Future, TrustErrors, Option[ReadOnlyUserAnswers]](Future.successful(getSettlorsAnswersResult))
       )

@@ -16,13 +16,13 @@
 
 package forms
 
-import forms.helpers.WhitespaceHelper._
+import forms.helpers.WhitespaceHelper.*
 import forms.mappings.Mappings
-
-import javax.inject.Inject
 import models.core.pages.Description
 import play.api.data.Form
 import play.api.data.Forms.{mapping, optional}
+
+import javax.inject.Inject
 
 class EmploymentRelatedBeneficiaryDescriptionFormProvider @Inject() extends Mappings {
 
@@ -76,7 +76,17 @@ class EmploymentRelatedBeneficiaryDescriptionFormProvider @Inject() extends Mapp
             )
           )
       ).transform(emptyToNone, identity[Option[String]])
-    )(Description.apply)(Description.unapply)
+    )(Description.apply) { description =>
+      Some(
+        (
+          description.description,
+          description.description1,
+          description.description2,
+          description.description3,
+          description.description4
+        )
+      )
+    }
   )
 
 }

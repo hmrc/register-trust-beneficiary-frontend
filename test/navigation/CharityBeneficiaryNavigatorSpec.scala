@@ -17,11 +17,11 @@
 package navigation
 
 import base.SpecBase
-import controllers.register.beneficiaries.charityortrust.charity.mld5.routes._
-import controllers.register.beneficiaries.charityortrust.charity.routes._
+import controllers.register.beneficiaries.charityortrust.charity.mld5.routes.*
+import controllers.register.beneficiaries.charityortrust.charity.routes.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.beneficiaries.charityortrust.charity._
-import pages.register.beneficiaries.charityortrust.charity.mld5._
+import pages.register.beneficiaries.charityortrust.charity.*
+import pages.register.beneficiaries.charityortrust.charity.mld5.*
 
 class CharityBeneficiaryNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

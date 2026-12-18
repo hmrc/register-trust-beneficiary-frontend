@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.routes._
+@import controllers.register.beneficiaries.routes.*
 @import views.html.components.{SubmitButton, Heading}
 
 @this(
@@ -24,7 +24,7 @@
     heading: Heading
 )
 
-@()(implicit request: RequestHeader, messages: Messages)
+@()(using request: RequestHeader, messages: Messages)
 
 @main_template(
     title = messages("session_expired.title"),
@@ -37,7 +37,7 @@
     <p>@messages("session_expired.guidance")</p>
     <p>@messages("session_expired.guidance.2")</p>
 
-    @formHelper(action = SessionExpiredController.onSubmit, Symbol("autoComplete") -> "off") {
+    @formHelper(action = _root_.controllers.routes.SessionExpiredController.onSubmit, Symbol("autoComplete") -> "off") {
         @button(Some(messages("site.sign_in")))
     }
 

@@ -19,7 +19,7 @@ package models
 import models.registration.pages.WhatTypeOfBeneficiary
 import utils.Constants.MAX
 import viewmodels.RadioOption
-import viewmodels.addAnother._
+import viewmodels.addAnother.*
 
 case class Beneficiaries(
   individuals: List[IndividualBeneficiaryViewModel] = Nil,

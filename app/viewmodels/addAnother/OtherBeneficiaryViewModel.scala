@@ -23,11 +23,11 @@ case class OtherBeneficiaryViewModel(label: Option[String], status: Status) exte
 
 object OtherBeneficiaryViewModel {
 
-  import play.api.libs.functional.syntax._
+  import play.api.libs.functional.syntax.*
 
-  implicit val reads: Reads[OtherBeneficiaryViewModel] = (
+  given reads: Reads[OtherBeneficiaryViewModel] = (
     (__ \ "description").readNullable[String] and
       (__ \ "status").readWithDefault[Status](Status.InProgress)
-  )(OtherBeneficiaryViewModel.apply _)
+  )(OtherBeneficiaryViewModel.apply)
 
 }

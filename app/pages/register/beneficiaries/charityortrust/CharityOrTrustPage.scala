@@ -19,15 +19,15 @@ package pages.register.beneficiaries.charityortrust
 import errors.TrustErrors
 import models.UserAnswers
 import models.registration.pages.CharityOrTrust
-import models.registration.pages.CharityOrTrust._
+import models.registration.pages.CharityOrTrust.*
 import pages.QuestionPage
 import pages.register.beneficiaries.TypeOfBeneficiaryPage
-import play.api.libs.json._
-import sections.beneficiaries._
+import play.api.libs.json.*
+import sections.beneficiaries.*
 
 case object CharityOrTrustPage extends QuestionPage[CharityOrTrust] with TypeOfBeneficiaryPage {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ toString
 
   override def toString: String = "charityortrust"
 

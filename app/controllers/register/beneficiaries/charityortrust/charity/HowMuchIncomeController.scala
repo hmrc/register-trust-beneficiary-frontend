@@ -44,7 +44,7 @@ class HowMuchIncomeController @Inject() (
   formProvider: IncomePercentageFormProvider,
   view: HowMuchIncomeView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className       = getClass.getSimpleName
@@ -69,7 +69,7 @@ class HowMuchIncomeController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, index, charityName))),
+          (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, index, charityName))),
           value => {
             val result = for {
               updatedAnswers <- EitherT(Future.successful(request.userAnswers.set(HowMuchIncomePage(index), value)))

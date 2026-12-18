@@ -23,13 +23,13 @@ import errors.{ServerError, TrustErrors}
 import models.core.pages.FullName
 import models.{TaskStatus, UserAnswers}
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.{any, eq => mEq}
+import org.mockito.ArgumentMatchers.{any, eq as mEq}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
 import pages.register.beneficiaries.individual.NamePage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import views.html.TechnicalErrorView
 
@@ -45,7 +45,7 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
   override protected def beforeEach(): Unit = {
     reset(mockTrustsStoreService)
 
-    when(mockTrustsStoreService.updateTaskStatus(any(), any())(any(), any()))
+    when(mockTrustsStoreService.updateTaskStatus(any(), any())(using any(), any()))
       .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
   }
 
@@ -64,10 +64,10 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
           .overrides(bind[SubmissionDraftConnector].toInstance(mockSubmissionDraftConnector))
           .build()
 
-        when(mockRegistrationsRepository.get(any())(any()))
+        when(mockRegistrationsRepository.get(any())(using any()))
           .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(Some(userAnswers)))))
 
-        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(any(), any()))
+        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(false))))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
@@ -80,7 +80,7 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
           .onPageLoad(fakeDraftId)
           .url
 
-        verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+        verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
         application.stop()
       }
@@ -100,7 +100,7 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         mockRegistrationsRepositoryBuilder(setResult = Left(ServerError()))
 
-        when(mockRegistrationsRepository.set(any())(any(), any()))
+        when(mockRegistrationsRepository.set(any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Left(ServerError()))))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
@@ -112,7 +112,7 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
         val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
         contentType(result) mustBe Some("text/html")
-        contentAsString(result) mustEqual errorPage()(request, messages).toString
+        contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
         application.stop()
       }
@@ -132,13 +132,13 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         mockRegistrationsRepositoryBuilder(Right(Some(userAnswers)))
 
-//        when(mockRegistrationsRepository.get(any())(any()))
+//        when(mockRegistrationsRepository.get(any())(using any()))
 //          .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(Some(userAnswers)))))
 //
 //        when(mockRegistrationsRepository
-//          .set(any())(any(), any())).thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
+//          .set(any())(using any(), any())).thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
-        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(any(), any()))
+        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(false))))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
@@ -151,7 +151,7 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
           .onPageLoad(fakeDraftId)
           .url
 
-        verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+        verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
         application.stop()
       }
@@ -171,20 +171,20 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
         mockRegistrationsRepositoryBuilder(Right(Some(userAnswers)))
 
-//        when(mockRegistrationsRepository.get(any())(any()))
+//        when(mockRegistrationsRepository.get(any())(using any()))
 //          .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(Some(userAnswers)))))
 //
-//        when(mockRegistrationsRepository.set(any())(any(), any()))
+//        when(mockRegistrationsRepository.set(any())(using any(), any()))
 //          .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
-        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(any(), any()))
+        when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
         val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
         route(application, request).value.map { _ =>
           val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-          verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+          verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
 
           uaCaptor.getValue.isTaxable mustBe true
 
@@ -211,20 +211,20 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
             mockRegistrationsRepositoryBuilder()
 
-//            when(mockRegistrationsRepository.get(any())(any()))
+//            when(mockRegistrationsRepository.get(any())(using any()))
 //              .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(None))))
 //
-//            when(mockRegistrationsRepository.set(any())(any(), any()))
+//            when(mockRegistrationsRepository.set(any())(using any(), any()))
 //              .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
-            when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(any(), any()))
+            when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(using any(), any()))
               .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
             val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
             route(application, request).value.map { _ =>
               val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-              verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+              verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
 
               uaCaptor.getValue.isTaxable      mustBe true
               uaCaptor.getValue.draftId        mustBe fakeDraftId
@@ -250,20 +250,20 @@ class IndexControllerSpec extends SpecBase with BeforeAndAfterEach {
 
             mockRegistrationsRepositoryBuilder()
 
-//            when(mockRegistrationsRepository.get(any())(any()))
+//            when(mockRegistrationsRepository.get(any())(using any()))
 //              .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(None))))
 //
-//            when(mockRegistrationsRepository.set(any())(any(), any()))
+//            when(mockRegistrationsRepository.set(any())(using any(), any()))
 //              .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
-            when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(any(), any()))
+            when(mockSubmissionDraftConnector.getIsTrustTaxable(any())(using any(), any()))
               .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(false))))
 
             val request = FakeRequest(GET, routes.IndexController.onPageLoad(fakeDraftId).url)
 
             route(application, request).value.map { _ =>
               val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-              verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+              verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
 
               uaCaptor.getValue.isTaxable      mustBe false
               uaCaptor.getValue.draftId        mustBe fakeDraftId

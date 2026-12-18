@@ -19,7 +19,7 @@ package pages.register.beneficiaries
 import errors.TrustErrors
 import models.Status.InProgress
 import models.{Status, UserAnswers}
-import play.api.libs.json._
+import play.api.libs.json.*
 
 trait TypeOfBeneficiaryPage {
 

@@ -20,8 +20,9 @@ import cats.data.EitherT
 import config.FrontendAppConfig
 import models.TaskStatus.TaskStatus
 import play.api.http.Status.OK
-import play.api.libs.json._
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import play.api.libs.json.*
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
 import utils.TrustEnvelope.TrustEnvelope
@@ -36,7 +37,7 @@ class TrustsStoreConnector @Inject() (http: HttpClientV2, config: FrontendAppCon
 
   private val baseUrl: String = s"${config.trustsStoreUrl}/trusts-store"
 
-  def updateTaskStatus(identifier: String, taskStatus: TaskStatus)(implicit
+  def updateTaskStatus(identifier: String, taskStatus: TaskStatus)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): TrustEnvelope[Boolean] =

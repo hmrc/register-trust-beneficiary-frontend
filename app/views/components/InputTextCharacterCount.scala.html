@@ -15,8 +15,8 @@
  *@
 
 @import uk.gov.hmrc.hmrcfrontend.views.viewmodels.language.{Cy, En}
-@import uk.gov.hmrc.govukfrontend.views.html.components.implicits._
-@import views.ViewUtils._
+@import uk.gov.hmrc.govukfrontend.views.html.components.implicits.*
+@import views.ViewUtils.*
 
 @this(
     govukInput: GovukInput,
@@ -41,7 +41,7 @@
     threshold: Option[Int] = Some(0),
     maxWords: Option[Int] = None,
     countMessageClasses: String = ""
-)(implicit messages: Messages)
+)(using messages: Messages)
 
 @attrs = {
     @maxLength.filter(_ > 0).map {value => data-maxlength="@value"}
@@ -110,7 +110,7 @@
                 autocomplete = autocomplete,
                 hint = hint.map(hint => Hint(content = Text(hint))),
                 errorMessage = field.error map { e =>
-                    ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(messages(e.message, e.args: _*)))
+                    ErrorMessage.errorMessageWithDefaultStringsTranslated(content = Text(messages(e.message, e.args*)))
                 },
                 spellcheck = Some(false),
                 inputmode = inputMode,

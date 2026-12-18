@@ -20,7 +20,7 @@ import config.FrontendAppConfig
 import connectors.SubmissionDraftConnector
 import models.{ReadOnlyUserAnswers, UserAnswers}
 import play.api.i18n.Messages
-import play.api.libs.json._
+import play.api.libs.json.*
 import uk.gov.hmrc.http.HeaderCarrier
 import utils.TrustEnvelope.TrustEnvelope
 
@@ -31,20 +31,20 @@ class DefaultRegistrationsRepository @Inject() (
   submissionDraftConnector: SubmissionDraftConnector,
   config: FrontendAppConfig,
   submissionSetFactory: SubmissionSetFactory
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends RegistrationsRepository {
 
   private val userAnswersSection     = config.repositoryKey
   private val settlorsAnswersSection = "settlors"
 
-  override def set(userAnswers: UserAnswers)(implicit hc: HeaderCarrier, messages: Messages): TrustEnvelope[Boolean] =
+  override def set(userAnswers: UserAnswers)(using hc: HeaderCarrier, messages: Messages): TrustEnvelope[Boolean] =
     submissionDraftConnector.setDraftSectionSet(
       userAnswers.draftId,
       userAnswersSection,
       submissionSetFactory.createFrom(userAnswers)
     )
 
-  override def get(draftId: String)(implicit hc: HeaderCarrier): TrustEnvelope[Option[UserAnswers]] =
+  override def get(draftId: String)(using hc: HeaderCarrier): TrustEnvelope[Option[UserAnswers]] =
     submissionDraftConnector.getDraftSection(draftId, userAnswersSection).map { response =>
       response.data.validate[UserAnswers] match {
         case JsSuccess(userAnswers, _) => Some(userAnswers)
@@ -54,7 +54,7 @@ class DefaultRegistrationsRepository @Inject() (
 
   override def getSettlorsAnswers(
     draftId: String
-  )(implicit hc: HeaderCarrier): TrustEnvelope[Option[ReadOnlyUserAnswers]] =
+  )(using hc: HeaderCarrier): TrustEnvelope[Option[ReadOnlyUserAnswers]] =
     submissionDraftConnector.getDraftSection(draftId, settlorsAnswersSection).map { response =>
       response.data.validate[ReadOnlyUserAnswers] match {
         case JsSuccess(userAnswers, _) => Some(userAnswers)
@@ -66,9 +66,9 @@ class DefaultRegistrationsRepository @Inject() (
 
 trait RegistrationsRepository {
 
-  def set(userAnswers: UserAnswers)(implicit hc: HeaderCarrier, messages: Messages): TrustEnvelope[Boolean]
+  def set(userAnswers: UserAnswers)(using hc: HeaderCarrier, messages: Messages): TrustEnvelope[Boolean]
 
-  def get(draftId: String)(implicit hc: HeaderCarrier): TrustEnvelope[Option[UserAnswers]]
+  def get(draftId: String)(using hc: HeaderCarrier): TrustEnvelope[Option[UserAnswers]]
 
-  def getSettlorsAnswers(draftId: String)(implicit hc: HeaderCarrier): TrustEnvelope[Option[ReadOnlyUserAnswers]]
+  def getSettlorsAnswers(draftId: String)(using hc: HeaderCarrier): TrustEnvelope[Option[ReadOnlyUserAnswers]]
 }

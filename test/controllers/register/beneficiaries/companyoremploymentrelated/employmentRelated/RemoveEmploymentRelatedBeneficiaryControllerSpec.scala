@@ -25,7 +25,7 @@ import pages.register.beneficiaries.companyoremploymentrelated.company.NamePage
 import play.api.data.Form
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.{RemoveIndexView, TechnicalErrorView}
 
 class RemoveEmploymentRelatedBeneficiaryControllerSpec extends SpecBase with ScalaCheckPropertyChecks {
@@ -59,7 +59,7 @@ class RemoveEmploymentRelatedBeneficiaryControllerSpec extends SpecBase with Sca
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(messagesPrefix, form, index, fakeDraftId, "the employment related beneficiary", formRoute)(
+          view(messagesPrefix, form, index, fakeDraftId, "the employment related beneficiary", formRoute)(using
             request,
             messages
           ).toString
@@ -93,7 +93,7 @@ class RemoveEmploymentRelatedBeneficiaryControllerSpec extends SpecBase with Sca
           fakeDraftId,
           "Employment Related",
           formRoute
-        )(request, messages).toString
+        )(using request, messages).toString
 
         application.stop()
       }
@@ -145,7 +145,7 @@ class RemoveEmploymentRelatedBeneficiaryControllerSpec extends SpecBase with Sca
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -169,7 +169,10 @@ class RemoveEmploymentRelatedBeneficiaryControllerSpec extends SpecBase with Sca
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(messagesPrefix, boundForm, index, fakeDraftId, "Employment related", formRoute)(request, messages).toString
+        view(messagesPrefix, boundForm, index, fakeDraftId, "Employment related", formRoute)(using
+          request,
+          messages
+        ).toString
 
       application.stop()
     }

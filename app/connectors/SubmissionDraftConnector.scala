@@ -19,10 +19,11 @@ package connectors
 import cats.data.EitherT
 import config.FrontendAppConfig
 import errors.{ServerError, TrustErrors}
-import models._
+import models.*
 import play.api.http.Status.OK
 import play.api.libs.json.Json
-import uk.gov.hmrc.http.HttpReads.Implicits._
+import play.api.libs.ws.JsonBodyWritables.writeableOf_JsValue
+import uk.gov.hmrc.http.HttpReads.Implicits.*
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
 import utils.TrustEnvelope.TrustEnvelope
@@ -38,7 +39,7 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
 
   private val submissionsBaseUrl = s"${config.trustsUrl}/trusts/register/submission-drafts"
 
-  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(implicit
+  def setDraftSectionSet(draftId: String, section: String, data: RegistrationSubmission.DataSet)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): TrustEnvelope[Boolean] =
@@ -58,7 +59,7 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
         }
     }
 
-  def getDraftSection(draftId: String, section: String)(implicit
+  def getDraftSection(draftId: String, section: String)(using
     hc: HeaderCarrier,
     ec: ExecutionContext
   ): TrustEnvelope[SubmissionDraftResponse] =
@@ -88,7 +89,7 @@ class SubmissionDraftConnector @Inject() (http: HttpClientV2, config: FrontendAp
         )
     }
 
-  def getIsTrustTaxable(draftId: String)(implicit hc: HeaderCarrier, ec: ExecutionContext): TrustEnvelope[Boolean] =
+  def getIsTrustTaxable(draftId: String)(using hc: HeaderCarrier, ec: ExecutionContext): TrustEnvelope[Boolean] =
 
     EitherT[Future, TrustErrors, Boolean] {
       http

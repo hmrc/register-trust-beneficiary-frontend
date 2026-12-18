@@ -47,7 +47,7 @@ object WhatTypeOfBeneficiary extends Enumerable.Implicits {
     Employment
   )
 
-  implicit val enumerable: Enumerable[WhatTypeOfBeneficiary] =
-    Enumerable(values.map(v => v.toString -> v): _*)
+  given enumerable: Enumerable[WhatTypeOfBeneficiary] =
+    Enumerable(values.map(v => v.toString -> v)*)
 
 }

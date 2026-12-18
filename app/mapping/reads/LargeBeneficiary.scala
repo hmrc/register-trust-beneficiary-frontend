@@ -35,5 +35,5 @@ final case class LargeBeneficiary(
 }
 
 object LargeBeneficiary {
-  implicit val classFormat: Format[LargeBeneficiary] = Json.format[LargeBeneficiary]
+  given classFormat: Format[LargeBeneficiary] = Json.format[LargeBeneficiary]
 }

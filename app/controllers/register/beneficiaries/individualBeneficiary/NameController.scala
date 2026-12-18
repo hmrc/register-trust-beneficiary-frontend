@@ -47,7 +47,7 @@ class NameController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: NameView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -69,7 +69,7 @@ class NameController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
+        (formWithErrors: Form[?]) => Future.successful(BadRequest(view(formWithErrors, draftId, index))),
         value => {
           val result = for {
             updatedAnswers  <- EitherT(Future.successful(request.userAnswers.set(NamePage(index), value)))

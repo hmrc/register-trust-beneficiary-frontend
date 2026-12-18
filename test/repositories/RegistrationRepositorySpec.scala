@@ -20,7 +20,7 @@ import base.SpecBase
 import cats.data.EitherT
 import connectors.SubmissionDraftConnector
 import errors.TrustErrors
-import models._
+import models.*
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
 import play.api.libs.json.Json
@@ -40,7 +40,7 @@ class RegistrationRepositorySpec extends SpecBase {
   "RegistrationRepository" when {
     "getting user answers" must {
       "read answers from my section" in {
-        implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+        given hc: HeaderCarrier = HeaderCarrier()
 
         val draftId = "DraftId"
 
@@ -52,16 +52,16 @@ class RegistrationRepositorySpec extends SpecBase {
 
         val response = SubmissionDraftResponse(LocalDateTime.now, Json.toJson(userAnswers), None)
 
-        when(mockConnector.getDraftSection(any(), any())(any(), any()))
+        when(mockConnector.getDraftSection(any(), any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, SubmissionDraftResponse](Future.successful(Right(response))))
 
         val result = Await.result(repository.get(draftId).value, Duration.Inf)
 
         result.value mustBe Some(userAnswers)
-        verify(mockConnector).getDraftSection(draftId, frontendAppConfig.repositoryKey)(hc, executionContext)
+        verify(mockConnector).getDraftSection(draftId, frontendAppConfig.repositoryKey)(using hc, executionContext)
       }
       "read answers from main section" in {
-        implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+        given hc: HeaderCarrier = HeaderCarrier()
 
         val draftId = "DraftId"
 
@@ -79,7 +79,7 @@ class RegistrationRepositorySpec extends SpecBase {
 
         val response = SubmissionDraftResponse(LocalDateTime.now, Json.toJson(dummyData), None)
 
-        when(mockConnector.getDraftSection(any(), any())(any(), any()))
+        when(mockConnector.getDraftSection(any(), any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, SubmissionDraftResponse](Future.successful(Right(response))))
 
         val result = Await.result(repository.getSettlorsAnswers(draftId).value, Duration.Inf)
@@ -88,14 +88,14 @@ class RegistrationRepositorySpec extends SpecBase {
         val expectedUserAnswers = ReadOnlyUserAnswers(expectedAnswers)
 
         result.value mustBe Some(expectedUserAnswers)
-        verify(mockConnector).getDraftSection(draftId, "settlors")(hc, executionContext)
+        verify(mockConnector).getDraftSection(draftId, "settlors")(using hc, executionContext)
       }
 
     }
 
     "setting user answers" must {
       "write answers to my section" in {
-        implicit lazy val hc: HeaderCarrier = HeaderCarrier()
+        given hc: HeaderCarrier = HeaderCarrier()
 
         val draftId = "DraftId"
 
@@ -110,17 +110,17 @@ class RegistrationRepositorySpec extends SpecBase {
         )
 
         val mockSubmissionSetFactory = mock[SubmissionSetFactory]
-        when(mockSubmissionSetFactory.createFrom(any())(any())).thenReturn(submissionSet)
+        when(mockSubmissionSetFactory.createFrom(any())(using any())).thenReturn(submissionSet)
 
         val repository = createRepository(mockConnector, mockSubmissionSetFactory)
 
-        when(mockConnector.setDraftSectionSet(any(), any(), any())(any(), any()))
+        when(mockConnector.setDraftSectionSet(any(), any(), any())(using any(), any()))
           .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
         val result = Await.result(repository.set(userAnswers).value, Duration.Inf)
 
         result.value mustBe true
-        verify(mockConnector).setDraftSectionSet(draftId, frontendAppConfig.repositoryKey, submissionSet)(
+        verify(mockConnector).setDraftSectionSet(draftId, frontendAppConfig.repositoryKey, submissionSet)(using
           hc,
           executionContext
         )

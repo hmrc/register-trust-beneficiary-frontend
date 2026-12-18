@@ -16,7 +16,7 @@
 
 @import viewmodels.AnswerSection
 @import utils.SectionFormatter.formatSections
-@import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes._
+@import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, Heading}
 
 @this(
@@ -28,7 +28,7 @@
     formHelper: FormWithCSRF
 )
 
-@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(implicit request: Request[_], messages: Messages)
+@(answerSection: Seq[AnswerSection], index: Int, draftId: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = messages("employmentRelatedBeneficiary.checkDetails.title"),

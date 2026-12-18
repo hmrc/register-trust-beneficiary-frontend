@@ -21,11 +21,11 @@ import generators.Generators
 import models.core.pages.{InternationalAddress, UKAddress}
 import models.{AddressType, BeneficiaryTrustType, IdentificationOrgType}
 import org.scalatest.OptionValues
-import pages.register.beneficiaries.charityortrust.trust._
+import pages.register.beneficiaries.charityortrust.trust.*
 import pages.register.beneficiaries.charityortrust.trust.mld5.{
   CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
 }
-import utils.Constants._
+import utils.Constants.*
 
 class TrustBeneficiaryMapperSpec extends SpecBase with OptionValues with Generators {
 

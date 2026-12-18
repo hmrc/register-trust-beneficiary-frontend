@@ -17,7 +17,7 @@
 package mapping.reads
 
 import models.core.pages.{InternationalAddress, UKAddress}
-import play.api.libs.json._
+import play.api.libs.json.*
 
 final case class CharityBeneficiary(
   name: String,
@@ -28,5 +28,5 @@ final case class CharityBeneficiary(
 ) extends OrgBeneficiaryWithAddress
 
 object CharityBeneficiary {
-  implicit val classFormat: Format[CharityBeneficiary] = Json.format[CharityBeneficiary]
+  given classFormat: Format[CharityBeneficiary] = Json.format[CharityBeneficiary]
 }

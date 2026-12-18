@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.routes._
+@import controllers.register.beneficiaries.routes.*
 @import models.registration.pages.AddABeneficiary
 @import viewmodels.AddRow
 @import views.html.components.{SubmitButton, ErrorSummary, Heading, AddToList, InputRadio}
@@ -29,12 +29,12 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_],
+@(form: Form[?],
     draftId: String,
     inProgressIndividualBeneficiaries: Seq[AddRow],
     completeIndividualBeneficiaries: Seq[AddRow],
     heading : String,
-    maxedOut: List[String])(implicit request: Request[_], messages: Messages)
+    maxedOut: List[String])(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}$heading",

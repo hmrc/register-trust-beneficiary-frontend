@@ -23,7 +23,7 @@ import sections.beneficiaries.{Beneficiaries, LargeBeneficiaries}
 
 case class LargeBeneficiaryAddressInternationalPage(index: Int) extends QuestionPage[InternationalAddress] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ LargeBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ LargeBeneficiaries.toString \ index \ toString
 
   override def toString: String = "internationalAddress"
 }

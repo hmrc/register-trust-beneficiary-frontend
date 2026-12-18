@@ -49,7 +49,7 @@ class DraftIdDataRetrievalAction(
 ) extends ActionTransformer[IdentifierRequest, OptionalRegistrationDataRequest] {
 
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalRegistrationDataRequest[A]] = {
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     registrationsRepository.get(draftId).value.map { eitherResult =>
       val optionalUserAnswers = eitherResult.toOption.flatten

@@ -30,7 +30,7 @@ class MaxedOutBeneficiariesViewSpec extends OptionsViewBehaviours with TabularDa
   val rows: List[AddRow] = List(AddRow("Charity", "", "", ""), AddRow("Trust", "", "", ""))
 
   def applyView(): HtmlFormat.Appendable =
-    view.apply("draftId", rows, rows, "Add a beneficiary")(fakeRequest, messages)
+    view.apply("draftId", rows, rows, "Add a beneficiary")(using fakeRequest, messages)
 
   "MaxedOutBeneficiaryView" when {
 

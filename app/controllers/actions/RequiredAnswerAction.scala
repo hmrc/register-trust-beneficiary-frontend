@@ -30,9 +30,11 @@ final case class RequiredAnswer[T](
   redirect: Call = controllers.routes.SessionExpiredController.onPageLoad
 )
 
-class RequiredAnswerAction[T] @Inject() (required: RequiredAnswer[T])(implicit
-  val executionContext: ExecutionContext,
-  val reads: Reads[T]
+class RequiredAnswerAction[T] @Inject() (
+  required: RequiredAnswer[T],
+  override protected val executionContext: ExecutionContext
+)(using
+  reads: Reads[T]
 ) extends ActionRefiner[RegistrationDataRequest, RegistrationDataRequest] {
 
   override protected def refine[A](
@@ -48,9 +50,9 @@ class RequiredAnswerAction[T] @Inject() (required: RequiredAnswer[T])(implicit
 
 }
 
-class RequiredAnswerActionProvider @Inject() (implicit ec: ExecutionContext) {
+class RequiredAnswerActionProvider @Inject() (executionContext: ExecutionContext) {
 
-  def apply[T](required: RequiredAnswer[T])(implicit reads: Reads[T]) =
-    new RequiredAnswerAction(required)
+  def apply[T](required: RequiredAnswer[T])(using reads: Reads[T]) =
+    new RequiredAnswerAction(required, executionContext)(using reads)
 
 }

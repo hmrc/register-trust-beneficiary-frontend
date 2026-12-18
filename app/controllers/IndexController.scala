@@ -18,7 +18,7 @@ package controllers
 
 import connectors.SubmissionDraftConnector
 import controllers.actions.register.RegistrationIdentifierAction
-import controllers.register.beneficiaries.routes._
+import controllers.register.beneficiaries.routes.*
 import models.{TaskStatus, UserAnswers}
 import play.api.Logging
 import play.api.i18n.I18nSupport
@@ -39,7 +39,7 @@ class IndexController @Inject() (
   submissionDraftConnector: SubmissionDraftConnector,
   trustStoreService: TrustsStoreService,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

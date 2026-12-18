@@ -29,7 +29,7 @@ import pages.register.beneficiaries.WhatTypeOfBeneficiaryPage
 import pages.register.beneficiaries.other.DescriptionPage
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.print.OtherBeneficiaryPrintHelper
 import viewmodels.AnswerSection
 import views.html.TechnicalErrorView
@@ -55,7 +55,7 @@ class CheckDetailsControllerSpec extends SpecBase {
 
       val fakeAnswerSection: AnswerSection = AnswerSection()
 
-      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(any()))
+      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(using any()))
         .thenReturn(fakeAnswerSection)
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -71,7 +71,7 @@ class CheckDetailsControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(Seq(fakeAnswerSection), index, fakeDraftId)(request, messages).toString
+        view(Seq(fakeAnswerSection), index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }
@@ -90,7 +90,7 @@ class CheckDetailsControllerSpec extends SpecBase {
       redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
       val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-      verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+      verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
       uaCaptor.getValue.get(OtherBeneficiaryStatus(index)).get mustBe Completed
 
       application.stop()
@@ -110,7 +110,7 @@ class CheckDetailsControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }

@@ -18,12 +18,13 @@ package controllers.register.beneficiaries.individualBeneficiary
 
 import cats.data.EitherT
 import config.annotations.IndividualBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.{
   DraftIdRetrievalActionProvider, RegistrationDataRequiredAction, RegistrationIdentifierAction
 }
 import controllers.filters.IndexActionFilterProvider
 import forms.PassportOrIdCardFormProvider
+import models.requests.RegistrationDataRequest
 import navigation.Navigator
 import pages.register.beneficiaries.individual.{IDCardDetailsPage, NamePage}
 import play.api.Logging
@@ -36,9 +37,8 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import utils.countryOptions.CountryOptions
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.individualBeneficiary.IDCardDetailsView
-import javax.inject.Inject
-import models.requests.RegistrationDataRequest
 
+import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class IDCardDetailsController @Inject() (
@@ -55,12 +55,12 @@ class IDCardDetailsController @Inject() (
   view: IDCardDetailsView,
   val countryOptions: CountryOptions,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
 
-  private def getForm(index: Int)(implicit request: RegistrationDataRequest[AnyContent]) =
+  private def getForm(index: Int)(using request: RegistrationDataRequest[AnyContent]) =
     formProvider("individualBeneficiaryIDCardDetails", request.userAnswers, index)
 
   private def actions(index: Int, draftId: String) =
@@ -91,7 +91,7 @@ class IDCardDetailsController @Inject() (
     form
       .bindFromRequest()
       .fold(
-        (formWithErrors: Form[_]) =>
+        (formWithErrors: Form[?]) =>
           Future.successful(BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, name))),
         value => {
           val result = for {

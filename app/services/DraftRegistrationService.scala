@@ -30,10 +30,10 @@ import scala.concurrent.ExecutionContext
 class DraftRegistrationService @Inject() (
   config: FrontendAppConfig,
   submissionDraftConnector: SubmissionDraftConnector
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends Logging {
 
-  def retrieveSettlorNinos(draftId: String)(implicit hc: HeaderCarrier): TrustEnvelope[String] = EitherT {
+  def retrieveSettlorNinos(draftId: String)(using hc: HeaderCarrier): TrustEnvelope[String] = EitherT {
     submissionDraftConnector.getDraftSection(draftId, config.repositoryKeySettlors).value.map {
       case Left(value)     => Left(value)
       case Right(response) =>

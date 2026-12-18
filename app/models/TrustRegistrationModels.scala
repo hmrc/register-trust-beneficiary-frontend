@@ -17,7 +17,7 @@
 package models
 
 import models.core.pages.FullName
-import play.api.libs.json._
+import play.api.libs.json.*
 
 import java.time.LocalDate
 
@@ -36,7 +36,7 @@ case class BeneficiaryType(
 )
 
 object BeneficiaryType {
-  implicit val beneficiaryTypeFormat: Format[BeneficiaryType] = Json.format[BeneficiaryType]
+  given beneficiaryTypeFormat: Format[BeneficiaryType] = Json.format[BeneficiaryType]
 }
 
 case class IndividualDetailsType(
@@ -54,7 +54,7 @@ case class IndividualDetailsType(
 
 object IndividualDetailsType {
 
-  implicit val individualDetailsTypeFormat: Format[IndividualDetailsType] = Json.format[IndividualDetailsType]
+  given individualDetailsTypeFormat: Format[IndividualDetailsType] = Json.format[IndividualDetailsType]
 }
 
 case class BeneficiaryTrustType(
@@ -66,19 +66,19 @@ case class BeneficiaryTrustType(
 )
 
 object BeneficiaryTrustType {
-  implicit val beneficiaryTrustTypeFormat: Format[BeneficiaryTrustType] = Json.format[BeneficiaryTrustType]
+  given beneficiaryTrustTypeFormat: Format[BeneficiaryTrustType] = Json.format[BeneficiaryTrustType]
 }
 
 case class IdentificationOrgType(utr: Option[String], address: Option[AddressType])
 
 object IdentificationOrgType {
-  implicit val trustBeneficiaryIdentificationFormat: Format[IdentificationOrgType] = Json.format[IdentificationOrgType]
+  given trustBeneficiaryIdentificationFormat: Format[IdentificationOrgType] = Json.format[IdentificationOrgType]
 }
 
 case class Identification(nino: Option[String], address: Option[AddressType])
 
 object Identification {
-  implicit val identificationFormat: Format[Identification] = Json.format[Identification]
+  given identificationFormat: Format[Identification] = Json.format[Identification]
 }
 
 case class CharityType(
@@ -90,14 +90,14 @@ case class CharityType(
 )
 
 object CharityType {
-  implicit val charityTypeFormat: Format[CharityType] = Json.format[CharityType]
+  given charityTypeFormat: Format[CharityType] = Json.format[CharityType]
 }
 
 case class TrustBeneficiaryCharityIdentification(utr: Option[String], address: Option[AddressType])
 
 object TrustBeneficiaryCharityIdentification {
 
-  implicit val trustBeneficiaryCharityIdentificationFormat: Format[TrustBeneficiaryCharityIdentification] =
+  given trustBeneficiaryCharityIdentificationFormat: Format[TrustBeneficiaryCharityIdentification] =
     Json.format[TrustBeneficiaryCharityIdentification]
 
 }
@@ -109,7 +109,7 @@ case class UnidentifiedType(
 )
 
 object UnidentifiedType {
-  implicit val unidentifiedTypeFormat: Format[UnidentifiedType] = Json.format[UnidentifiedType]
+  given unidentifiedTypeFormat: Format[UnidentifiedType] = Json.format[UnidentifiedType]
 }
 
 case class LargeType(
@@ -127,7 +127,7 @@ case class LargeType(
 )
 
 object LargeType {
-  implicit val largeTypeFormat: Format[LargeType] = Json.format[LargeType]
+  given largeTypeFormat: Format[LargeType] = Json.format[LargeType]
 }
 
 case class OtherType(
@@ -139,7 +139,7 @@ case class OtherType(
 )
 
 object OtherType {
-  implicit val otherTypeFormat: Format[OtherType] = Json.format[OtherType]
+  given otherTypeFormat: Format[OtherType] = Json.format[OtherType]
 }
 
 case class CompanyType(
@@ -151,20 +151,20 @@ case class CompanyType(
 )
 
 object CompanyType {
-  implicit val companyTypeFormat: Format[CompanyType] = Json.format[CompanyType]
+  given companyTypeFormat: Format[CompanyType] = Json.format[CompanyType]
 }
 
 case class IdentificationType(nino: Option[String], passport: Option[PassportType], address: Option[AddressType])
 
 object IdentificationType {
-  implicit val identificationTypeFormat: Format[IdentificationType] = Json.format[IdentificationType]
+  given identificationTypeFormat: Format[IdentificationType] = Json.format[IdentificationType]
 }
 
 case class PassportType(number: String, expirationDate: LocalDate, countryOfIssue: String)
 
 object PassportType {
 
-  implicit val passportTypeFormat: Format[PassportType] = Json.format[PassportType]
+  given passportTypeFormat: Format[PassportType] = Json.format[PassportType]
 }
 
 case class AddressType(
@@ -177,5 +177,5 @@ case class AddressType(
 )
 
 object AddressType {
-  implicit val addressTypeFormat: Format[AddressType] = Json.format[AddressType]
+  given addressTypeFormat: Format[AddressType] = Json.format[AddressType]
 }

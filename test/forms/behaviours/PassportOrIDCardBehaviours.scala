@@ -46,7 +46,7 @@ trait PassportOrIDCardBehaviours
       }
     }
 
-  def passportOrIdCardNumberField(form: Form[_], fieldName: String, invalidError: FormError): Unit =
+  def passportOrIdCardNumberField(form: Form[?], fieldName: String, invalidError: FormError): Unit =
 
     s"not bind strings which do not match valid passport or id card number format " in {
       val generator = stringsWithMaxLength(30)

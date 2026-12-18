@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes._
+@import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes.*
 @import models.registration.pages.HowManyBeneficiaries
 @import views.html.components.{ErrorSummary, SubmitButton, InputRadio}
 
@@ -26,7 +26,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], index: Int, draftId: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], index: Int, draftId: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("employmentRelatedBeneficiary.numberOfBeneficiaries.title")}",

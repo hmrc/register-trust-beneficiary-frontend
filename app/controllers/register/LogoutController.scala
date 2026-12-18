@@ -35,11 +35,11 @@ class LogoutController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   identify: RegistrationIdentifierAction,
   auditConnector: AuditConnector
-)(implicit val ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with Logging {
 
   def logout: Action[AnyContent] = identify { request =>
-    implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
+    given hc: HeaderCarrier = HeaderCarrierConverter.fromRequestAndSession(request, request.session)
 
     logger.info(
       s"[LogoutController][Session ID: ${utils.Session.id(hc)}] user signed out from the service, asking for feedback"

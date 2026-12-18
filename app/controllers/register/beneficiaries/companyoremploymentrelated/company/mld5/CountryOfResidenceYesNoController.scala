@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.companyoremploymentrelated.company.ml
 
 import cats.data.EitherT
 import config.annotations.CompanyBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.company.NameRequiredAction
 import forms.YesNoFormProvider
 import handlers.ErrorHandler
@@ -27,8 +27,8 @@ import pages.register.beneficiaries.companyoremploymentrelated.company.NamePage
 import pages.register.beneficiaries.companyoremploymentrelated.company.mld5.CountryOfResidenceYesNoPage
 import play.api.Logging
 import play.api.data.Form
-import play.api.i18n._
-import play.api.mvc._
+import play.api.i18n.*
+import play.api.mvc.*
 import repositories.RegistrationsRepository
 import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import views.html.TechnicalErrorView
@@ -47,7 +47,7 @@ class CountryOfResidenceYesNoController @Inject() (
   view: CountryOfResidenceYesNoView,
   technicalErrorView: TechnicalErrorView,
   errorHandler: ErrorHandler
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className           = getClass.getSimpleName
@@ -58,7 +58,7 @@ class CountryOfResidenceYesNoController @Inject() (
       handlePageLoad(index, draftId)
     }
 
-  def handlePageLoad(index: Int, draftId: String)(implicit request: BeneficiaryNameRequest[_]): Future[Result] =
+  def handlePageLoad(index: Int, draftId: String)(using request: BeneficiaryNameRequest[?]): Future[Result] =
     request.userAnswers.get(NamePage(index)) match {
       case Some(trustName) =>
         val preparedForm = request.userAnswers.get(CountryOfResidenceYesNoPage(index)) match {

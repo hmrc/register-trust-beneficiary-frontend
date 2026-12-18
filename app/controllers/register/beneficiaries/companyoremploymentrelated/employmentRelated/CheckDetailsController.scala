@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.companyoremploymentrelated.employment
 
 import cats.data.EitherT
 import config.FrontendAppConfig
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.employmentRelated.NameRequiredAction
 import models.Status.Completed
 import navigation.Navigator
@@ -48,7 +48,7 @@ class CheckDetailsController @Inject() (
   printHelper: EmploymentRelatedBeneficiaryPrintHelper,
   nameAction: NameRequiredAction,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

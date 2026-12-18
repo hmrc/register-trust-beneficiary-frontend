@@ -20,7 +20,7 @@ import cats.data.EitherT
 import controllers.actions.register.{DraftIdDataRetrievalAction, DraftIdRetrievalActionProvider}
 import errors.TrustErrors
 import models.{Status, UserAnswers}
-import org.mockito.ArgumentMatchers._
+import org.mockito.ArgumentMatchers.*
 import org.mockito.Mockito.when
 import org.scalatestplus.mockito.MockitoSugar
 import repositories.RegistrationsRepository
@@ -34,12 +34,12 @@ class FakeDraftIdRetrievalActionProvider(
   registrationsRepository: RegistrationsRepository
 ) extends DraftIdRetrievalActionProvider with MockitoSugar {
 
-  implicit val executionContext: ExecutionContext =
+  given executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
 
   val mockedRepository: RegistrationsRepository = mock[RegistrationsRepository]
 
-  when(mockedRepository.get(any())(any()))
+  when(mockedRepository.get(any())(using any()))
     .thenReturn(EitherT[Future, TrustErrors, Option[UserAnswers]](Future.successful(Right(dataToReturn))))
 
   override def apply(draftId: String) = new DraftIdDataRetrievalAction(draftId, mockedRepository, executionContext)

@@ -16,15 +16,15 @@
 
 package pages.register.beneficiaries.individual
 
-import java.time.LocalDate
-
 import pages.QuestionPage
 import play.api.libs.json.JsPath
 import sections.beneficiaries.{Beneficiaries, IndividualBeneficiaries}
 
+import java.time.LocalDate
+
 final case class DateOfBirthPage(index: Int) extends QuestionPage[LocalDate] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ IndividualBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ IndividualBeneficiaries.toString \ index \ toString
 
   override def toString: String = "dateOfBirth"
 }

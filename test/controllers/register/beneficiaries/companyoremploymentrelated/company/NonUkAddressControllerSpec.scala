@@ -27,7 +27,7 @@ import play.api.data.Form
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.InputOption
 import utils.countryOptions.CountryOptionsNonUK
 import views.html.TechnicalErrorView
@@ -60,7 +60,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, countryOptions, name, index, draftId)(request, messages).toString
+        view(form, countryOptions, name, index, draftId)(using request, messages).toString
 
       application.stop()
     }
@@ -80,7 +80,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill(answer), countryOptions, name, index, draftId)(request, messages).toString
+        view(form.fill(answer), countryOptions, name, index, draftId)(using request, messages).toString
 
       application.stop()
     }
@@ -127,7 +127,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -147,7 +147,7 @@ class NonUkAddressControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, countryOptions, name, index, draftId)(request, messages).toString
+        view(boundForm, countryOptions, name, index, draftId)(using request, messages).toString
 
       application.stop()
     }

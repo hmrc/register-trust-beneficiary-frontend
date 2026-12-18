@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.charityortrust.charity
 
 import cats.data.EitherT
 import config.annotations.CharityBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.charity.NameRequiredAction
 import forms.InternationalAddressFormProvider
 import models.core.pages.InternationalAddress
@@ -47,7 +47,7 @@ class CharityInternationalAddressController @Inject() (
   view: CharityInternationalAddressView,
   val countryOptions: CountryOptionsNonUK,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className                        = getClass.getSimpleName
@@ -72,7 +72,7 @@ class CharityInternationalAddressController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(BadRequest(view(formWithErrors, countryOptions.options(), draftId, index, charityName))),
           value => {
             val result = for {

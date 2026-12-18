@@ -22,7 +22,7 @@ import sections.beneficiaries.Beneficiaries
 
 case object AddABeneficiaryYesNoPage extends QuestionPage[Boolean] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ toString
 
   override def toString: String = "addABeneficiaryYesNo"
 }

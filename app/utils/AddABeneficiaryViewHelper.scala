@@ -16,20 +16,20 @@
 
 package utils
 
-import controllers.register.beneficiaries.companyoremploymentrelated.company.{routes => companyRts}
-import controllers.register.beneficiaries.individualBeneficiary.{routes => individualRts}
-import controllers.register.beneficiaries.charityortrust.charity.{routes => charityRts}
-import controllers.register.beneficiaries.charityortrust.trust.{routes => trustRts}
-import controllers.register.beneficiaries.other.{routes => otherRts}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => largeRts}
-import controllers.register.beneficiaries.classofbeneficiaries.{routes => classOfBeneficiaryRts}
+import controllers.register.beneficiaries.charityortrust.charity.routes as charityRts
+import controllers.register.beneficiaries.charityortrust.trust.routes as trustRts
+import controllers.register.beneficiaries.classofbeneficiaries.routes as classOfBeneficiaryRts
+import controllers.register.beneficiaries.companyoremploymentrelated.company.routes as companyRts
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as largeRts
+import controllers.register.beneficiaries.individualBeneficiary.routes as individualRts
+import controllers.register.beneficiaries.other.routes as otherRts
 import models.UserAnswers
 import play.api.i18n.Messages
-import sections.beneficiaries._
-import viewmodels.addAnother._
+import sections.beneficiaries.*
+import viewmodels.addAnother.*
 import viewmodels.{AddRow, AddToRows}
 
-class AddABeneficiaryViewHelper(userAnswers: UserAnswers, draftId: String)(implicit messages: Messages) {
+class AddABeneficiaryViewHelper(userAnswers: UserAnswers, draftId: String)(using messages: Messages) {
 
   private case class InProgressComplete(inProgress: List[AddRow], complete: List[AddRow])
 

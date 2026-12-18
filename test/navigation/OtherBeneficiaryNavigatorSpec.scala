@@ -17,9 +17,9 @@
 package navigation
 
 import base.SpecBase
-import controllers.register.beneficiaries.other.routes._
+import controllers.register.beneficiaries.other.routes.*
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.beneficiaries.other._
+import pages.register.beneficiaries.other.*
 import pages.register.beneficiaries.other.mld5.{
   CountryOfResidencePage, CountryOfResidenceYesNoPage, UKResidentYesNoPage
 }

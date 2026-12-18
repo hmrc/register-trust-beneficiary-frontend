@@ -20,14 +20,13 @@ import models.core.pages.{FullName, InternationalAddress, UKAddress}
 import models.registration.pages.CharityOrTrust
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
-import pages.register.beneficiaries.charityortrust._
-import pages.register.beneficiaries.charityortrust.charity._
+import pages.register.beneficiaries.charityortrust.*
+import pages.register.beneficiaries.charityortrust.charity.*
 import play.api.libs.json.{JsValue, Json}
 
 trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
 
-  implicit lazy val arbitraryCharityInternationalAddressAnswersEntry
-    : Arbitrary[(CharityInternationalAddressPage, JsValue)] =
+  given arbitraryCharityInternationalAddressAnswersEntry: Arbitrary[(CharityInternationalAddressPage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[CharityInternationalAddressPage]
@@ -35,7 +34,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryCharityAddressUKAnswersEntry: Arbitrary[(CharityAddressUKPage, JsValue)] =
+  given arbitraryCharityAddressUKAnswersEntry: Arbitrary[(CharityAddressUKPage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[CharityAddressUKPage]
@@ -43,7 +42,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryAddressInTheUkYesNoAnswersEntry: Arbitrary[(AddressInTheUkYesNoPage, JsValue)] =
+  given arbitraryAddressInTheUkYesNoAnswersEntry: Arbitrary[(AddressInTheUkYesNoPage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[AddressInTheUkYesNoPage]
@@ -51,7 +50,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryAddressYesNoAnswersEntry: Arbitrary[(AddressYesNoPage, JsValue)] =
+  given arbitraryAddressYesNoAnswersEntry: Arbitrary[(AddressYesNoPage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[AddressYesNoPage]
@@ -59,7 +58,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryHowMuchIncomeAnswersEntry: Arbitrary[(HowMuchIncomePage, JsValue)] =
+  given arbitraryHowMuchIncomeAnswersEntry: Arbitrary[(HowMuchIncomePage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[HowMuchIncomePage]
@@ -67,7 +66,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryAmountDiscretionYesNoAnswersEntry: Arbitrary[(AmountDiscretionYesNoPage, JsValue)] =
+  given arbitraryAmountDiscretionYesNoAnswersEntry: Arbitrary[(AmountDiscretionYesNoPage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[AmountDiscretionYesNoPage]
@@ -75,7 +74,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryCharityNameUserAnswersEntry: Arbitrary[(CharityNamePage, JsValue)] =
+  given arbitraryCharityNameUserAnswersEntry: Arbitrary[(CharityNamePage, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[CharityNamePage]
@@ -83,7 +82,7 @@ trait UserAnswersEntryGenerators extends PageGenerators with ModelGenerators {
       } yield (page, value)
     }
 
-  implicit lazy val arbitraryCharityOrTrustUserAnswersEntry: Arbitrary[(CharityOrTrustPage.type, JsValue)] =
+  given arbitraryCharityOrTrustUserAnswersEntry: Arbitrary[(CharityOrTrustPage.type, JsValue)] =
     Arbitrary {
       for {
         page  <- arbitrary[CharityOrTrustPage.type]

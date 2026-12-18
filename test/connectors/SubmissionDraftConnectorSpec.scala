@@ -17,15 +17,13 @@
 package connectors
 
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import com.github.tomakehurst.wiremock.http.Fault
 import errors.ServerError
 import models.{RegistrationSubmission, SubmissionDraftResponse}
 import play.api.Application
 import play.api.http.Status
-import play.api.http.Status.{
-  BAD_GATEWAY, BAD_REQUEST, CONFLICT, INTERNAL_SERVER_ERROR, METHOD_NOT_ALLOWED, SERVICE_UNAVAILABLE, UNAUTHORIZED
-}
+import play.api.http.Status.*
 import play.api.inject.guice.GuiceApplicationBuilder
 import play.api.libs.json.{JsBoolean, Json}
 import play.api.test.Helpers.CONTENT_TYPE
@@ -38,7 +36,7 @@ import scala.concurrent.duration.Duration
 class SubmissionDraftConnectorSpec extends SpecBase with WireMockHelper {
 
   override lazy val app: Application = new GuiceApplicationBuilder()
-    .configure(Seq("microservice.services.trusts.port" -> server.port(), "auditing.enabled" -> false): _*)
+    .configure(Seq("microservice.services.trusts.port" -> server.port(), "auditing.enabled" -> false)*)
     .build()
 
   private lazy val connector = injector.instanceOf[SubmissionDraftConnector]

@@ -17,8 +17,8 @@
 package utils.answers
 
 import base.SpecBase
-import controllers.register.beneficiaries.classofbeneficiaries.routes._
-import pages.register.beneficiaries.classofbeneficiaries._
+import controllers.register.beneficiaries.classofbeneficiaries.routes.*
+import pages.register.beneficiaries.classofbeneficiaries.*
 import play.twirl.api.Html
 import viewmodels.{AnswerRow, AnswerSection}
 

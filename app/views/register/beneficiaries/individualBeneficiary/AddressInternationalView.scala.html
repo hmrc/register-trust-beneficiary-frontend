@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.individualBeneficiary.routes._
+@import controllers.register.beneficiaries.individualBeneficiary.routes.*
 @import utils.InputOption
 @import views.html.components.{ErrorSummary, SubmitButton, InternationalAddress}
 
@@ -26,7 +26,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], countryOptions:Seq[InputOption], index:Int, draftId: String, individualName: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], countryOptions:Seq[InputOption], index:Int, draftId: String, individualName: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("individualBeneficiaryAddressInternational.title")}",

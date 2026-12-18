@@ -16,14 +16,14 @@
 
 package pages.register.beneficiaries.companyoremploymentrelated
 
-import models.CompanyOrEmploymentRelatedToAdd._
-import models.Status._
+import models.CompanyOrEmploymentRelatedToAdd.*
+import models.Status.*
 import models.{CompanyOrEmploymentRelatedToAdd, Status, UserAnswers}
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.entitystatus._
-import pages.register.beneficiaries.companyoremploymentrelated.{employmentRelated => large}
-import sections.beneficiaries._
+import pages.entitystatus.*
+import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated as large
+import sections.beneficiaries.*
 
 class CompanyOrEmploymentRelatedPageSpec extends PageBehaviours {
 

@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.charityortrust.charity.routes._
+@import controllers.register.beneficiaries.charityortrust.charity.routes.*
 @import views.html.components.{InputYesNo, ErrorSummary, SubmitButton}
 
 @this(
@@ -25,7 +25,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], draftId: String, index: Int, charityName: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, index: Int, charityName: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("charity.addressInTheUkYesNo.title")}",

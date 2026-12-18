@@ -22,11 +22,11 @@ import models.core.pages.{Description, InternationalAddress, UKAddress}
 import models.registration.pages.HowManyBeneficiaries
 import models.{AddressType, IdentificationOrgType, LargeType}
 import org.scalatest.OptionValues
-import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated._
+import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.*
 import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.mld5.{
   CountryOfResidenceInTheUkYesNoPage, CountryOfResidencePage, CountryOfResidenceYesNoPage
 }
-import utils.Constants._
+import utils.Constants.*
 
 class LargeBeneficiaryMapperSpec extends SpecBase with OptionValues with Generators {
 

@@ -17,7 +17,7 @@
 package controllers.register.beneficiaries.charityortrust.trust
 
 import cats.data.EitherT
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trust.NameRequiredAction
 import models.Status.Completed
 import navigation.Navigator
@@ -46,7 +46,7 @@ class AnswersController @Inject() (
   view: AnswersView,
   printHelper: TrustBeneficiaryPrintHelper,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName

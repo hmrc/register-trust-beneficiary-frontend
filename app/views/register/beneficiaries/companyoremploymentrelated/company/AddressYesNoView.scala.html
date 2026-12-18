@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.companyoremploymentrelated.company.routes._
+@import controllers.register.beneficiaries.companyoremploymentrelated.company.routes.*
 @import views.html.components.{ErrorSummary, SubmitButton, InputYesNo}
 
 @this(
@@ -25,7 +25,7 @@
         formHelper: FormWithCSRF
 )
 
-@(form: Form[_], name: String, index : Int, draftId: String)(implicit request: Request[_], messages: Messages)
+@(form: Form[?], name: String, index : Int, draftId: String)(using request: Request[?], messages: Messages)
 
 @mainTemplate(
     title = s"${errorPrefix(form)}${messages("companyBeneficiary.addressYesNo.title")}",

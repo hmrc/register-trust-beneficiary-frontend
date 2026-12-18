@@ -17,9 +17,10 @@
 package forms
 
 import forms.mappings.Mappings
-import javax.inject.Inject
 import models.registration.pages.WhatTypeOfBeneficiary
 import play.api.data.Form
+
+import javax.inject.Inject
 
 class WhatTypeOfBeneficiaryFormProvider @Inject() extends Mappings {
 

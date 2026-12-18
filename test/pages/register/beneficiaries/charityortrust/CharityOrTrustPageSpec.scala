@@ -16,14 +16,14 @@
 
 package pages.register.beneficiaries.charityortrust
 
-import models.Status._
+import models.Status.*
 import models.registration.pages.CharityOrTrust
-import models.registration.pages.CharityOrTrust._
+import models.registration.pages.CharityOrTrust.*
 import models.{Status, UserAnswers}
 import org.scalacheck.Arbitrary.arbitrary
 import pages.behaviours.PageBehaviours
-import pages.entitystatus._
-import sections.beneficiaries._
+import pages.entitystatus.*
+import sections.beneficiaries.*
 
 class CharityOrTrustPageSpec extends PageBehaviours {
 

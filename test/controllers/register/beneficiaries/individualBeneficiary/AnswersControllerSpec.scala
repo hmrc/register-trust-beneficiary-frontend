@@ -29,10 +29,10 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.{verify, when}
 import pages.entitystatus.IndividualBeneficiaryStatus
 import pages.register.beneficiaries.WhatTypeOfBeneficiaryPage
-import pages.register.beneficiaries.individual._
+import pages.register.beneficiaries.individual.*
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import utils.print.IndividualBeneficiaryPrintHelper
 import viewmodels.AnswerSection
 import views.html.TechnicalErrorView
@@ -58,7 +58,7 @@ class AnswersControllerSpec extends SpecBase {
 
       val fakeAnswerSection: AnswerSection = AnswerSection()
 
-      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(any()))
+      when(mockPrintHelper.checkDetailsSection(any(), any(), any(), any())(using any()))
         .thenReturn(fakeAnswerSection)
 
       val application = applicationBuilder(userAnswers = Some(emptyUserAnswers))
@@ -74,7 +74,7 @@ class AnswersControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(Seq(fakeAnswerSection), index, fakeDraftId)(request, messages).toString
+        view(Seq(fakeAnswerSection), index, fakeDraftId)(using request, messages).toString
 
       application.stop()
     }
@@ -94,7 +94,7 @@ class AnswersControllerSpec extends SpecBase {
       redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
       val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-      verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+      verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
       uaCaptor.getValue.get(IndividualBeneficiaryStatus(index)).get mustBe Completed
 
       application.stop()
@@ -115,7 +115,7 @@ class AnswersControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }

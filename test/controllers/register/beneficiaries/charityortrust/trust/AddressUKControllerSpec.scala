@@ -26,7 +26,7 @@ import pages.register.beneficiaries.charityortrust.trust.{AddressUKPage, NamePag
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.charityortrust.trust.AddressUKView
 
@@ -57,7 +57,7 @@ class AddressUKControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, name, index)(request, messages).toString
+        view(form, fakeDraftId, name, index)(using request, messages).toString
 
       application.stop()
     }
@@ -86,7 +86,7 @@ class AddressUKControllerSpec extends SpecBase {
           fakeDraftId,
           name,
           index
-        )(request, messages).toString
+        )(using request, messages).toString
 
       application.stop()
     }
@@ -137,7 +137,7 @@ class AddressUKControllerSpec extends SpecBase {
       val errorPage = app.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -161,7 +161,7 @@ class AddressUKControllerSpec extends SpecBase {
       status(result) mustEqual BAD_REQUEST
 
       contentAsString(result) mustEqual
-        view(boundForm, fakeDraftId, name, index)(request, messages).toString
+        view(boundForm, fakeDraftId, name, index)(using request, messages).toString
 
       application.stop()
     }

@@ -18,13 +18,13 @@ package controllers.register.beneficiaries
 
 import base.SpecBase
 import cats.data.EitherT
-import controllers.register.beneficiaries.charityortrust.charity.{routes => charityRoutes}
-import controllers.register.beneficiaries.charityortrust.trust.{routes => trustRoutes}
-import controllers.register.beneficiaries.classofbeneficiaries.{routes => classOfBeneficiariesRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.company.{routes => companyRoutes}
-import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.{routes => largeRoutes}
-import controllers.register.beneficiaries.individualBeneficiary.{routes => individualRoutes}
-import controllers.register.beneficiaries.other.{routes => otherRoutes}
+import controllers.register.beneficiaries.charityortrust.charity.routes as charityRoutes
+import controllers.register.beneficiaries.charityortrust.trust.routes as trustRoutes
+import controllers.register.beneficiaries.classofbeneficiaries.routes as classOfBeneficiariesRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.company.routes as companyRoutes
+import controllers.register.beneficiaries.companyoremploymentrelated.employmentRelated.routes as largeRoutes
+import controllers.register.beneficiaries.individualBeneficiary.routes as individualRoutes
+import controllers.register.beneficiaries.other.routes as otherRoutes
 import errors.{ServerError, TrustErrors}
 import forms.{AddABeneficiaryFormProvider, YesNoFormProvider}
 import models.CompanyOrEmploymentRelatedToAdd.Company
@@ -32,29 +32,29 @@ import models.Status.{Completed, InProgress}
 import models.core.pages.{Description, FullName}
 import models.registration.pages.AddABeneficiary
 import models.registration.pages.CharityOrTrust.Charity
-import models.registration.pages.KindOfTrust._
+import models.registration.pages.KindOfTrust.*
 import models.registration.pages.RoleInCompany.Employee
 import models.registration.pages.WhatTypeOfBeneficiary.Individual
 import models.{ReadOnlyUserAnswers, TaskStatus, UserAnswers}
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.{any, eq => mEq}
+import org.mockito.ArgumentMatchers.{any, eq as mEq}
 import org.mockito.Mockito.{reset, verify, when}
 import org.scalatest.BeforeAndAfterEach
-import pages.entitystatus._
+import pages.entitystatus.*
 import pages.register.KindOfTrustPage
-import pages.register.beneficiaries.charityortrust.{CharityOrTrustPage, charity => charityPages, trust => trustPages}
+import pages.register.beneficiaries.charityortrust.{CharityOrTrustPage, charity as charityPages, trust as trustPages}
 import pages.register.beneficiaries.companyoremploymentrelated.employmentRelated.{
   LargeBeneficiaryDescriptionPage, LargeBeneficiaryNamePage
 }
-import pages.register.beneficiaries.companyoremploymentrelated.{CompanyOrEmploymentRelatedPage, company => companyPages}
+import pages.register.beneficiaries.companyoremploymentrelated.{CompanyOrEmploymentRelatedPage, company as companyPages}
 import pages.register.beneficiaries.{
-  AddABeneficiaryPage, WhatTypeOfBeneficiaryPage, classofbeneficiaries => classOfBeneficiariesPages,
-  individual => individualPages, other => otherPages
+  AddABeneficiaryPage, WhatTypeOfBeneficiaryPage, classofbeneficiaries as classOfBeneficiariesPages,
+  individual as individualPages, other as otherPages
 }
 import play.api.inject.bind
 import play.api.mvc.Call
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
+import play.api.test.Helpers.*
 import services.TrustsStoreService
 import utils.{AddABeneficiaryViewHelper, RegistrationProgress}
 import viewmodels.AddRow
@@ -215,7 +215,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
   override def beforeEach(): Unit = {
     reset(mockTrustsStoreService, mockRegistrationProgress)
 
-    when(mockTrustsStoreService.updateTaskStatus(any(), any())(any(), any()))
+    when(mockTrustsStoreService.updateTaskStatus(any(), any())(using any(), any()))
       .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
   }
 
@@ -287,10 +287,10 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId)(request, messages).toString
+          view(form, fakeDraftId)(using request, messages).toString
 
         val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-        verify(mockRegistrationsRepository).set(uaCaptor.capture)(any(), any())
+        verify(mockRegistrationsRepository).set(uaCaptor.capture)(using any(), any())
         uaCaptor.getValue.get(WhatTypeOfBeneficiaryPage) mustNot be(defined)
 
         application.stop()
@@ -316,7 +316,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           redirectLocation(result).value mustEqual onwardRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
           application.stop()
         }
@@ -339,7 +339,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           redirectLocation(result).value mustBe onwardRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(using any(), any())
 
           application.stop()
         }
@@ -365,7 +365,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
         contentType(result) mustBe Some("text/html")
-        contentAsString(result) mustEqual errorPage()(request, messages).toString
+        contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
         application.stop()
       }
@@ -387,7 +387,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId)(request, messages).toString
+          view(boundForm, fakeDraftId)(using request, messages).toString
 
         application.stop()
       }
@@ -415,7 +415,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId, Nil, beneficiariesComplete, "You have added 7 beneficiaries", Nil)(
+          view(form, fakeDraftId, Nil, beneficiariesComplete, "You have added 7 beneficiaries", Nil)(using
             request,
             messages
           ).toString
@@ -447,7 +447,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual OK
 
         contentAsString(result) mustEqual
-          view(form, fakeDraftId, Nil, beneficiariesComplete, "You have added 7 beneficiaries", Nil)(
+          view(form, fakeDraftId, Nil, beneficiariesComplete, "You have added 7 beneficiaries", Nil)(using
             request,
             messages
           ).toString
@@ -489,7 +489,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
               )
                 .build()
 
-            when(mockTrustsStoreService.updateTaskStatus(any(), mEq(TaskStatus.InProgress))(any(), any()))
+            when(mockTrustsStoreService.updateTaskStatus(any(), mEq(TaskStatus.InProgress))(using any(), any()))
               .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
             val request = FakeRequest(GET, addABeneficiaryRoute)
@@ -510,7 +510,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
             )
 
             contentAsString(result) mustEqual
-              view(form, fakeDraftId, inProgressRows, Nil, "Add a beneficiary", Nil)(request, messages).toString
+              view(form, fakeDraftId, inProgressRows, Nil, "Add a beneficiary", Nil)(using request, messages).toString
 
             application.stop()
           }
@@ -561,7 +561,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
               )
                 .build()
 
-            when(mockTrustsStoreService.updateTaskStatus(any(), mEq(TaskStatus.InProgress))(any(), any()))
+            when(mockTrustsStoreService.updateTaskStatus(any(), mEq(TaskStatus.InProgress))(using any(), any()))
               .thenReturn(EitherT[Future, TrustErrors, Boolean](Future.successful(Right(true))))
 
             val request = FakeRequest(GET, addABeneficiaryRoute)
@@ -591,7 +591,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
             )
 
             contentAsString(result) mustEqual
-              view(form, fakeDraftId, inProgressRows, completeRows, "You have added 2 beneficiaries", Nil)(
+              view(form, fakeDraftId, inProgressRows, completeRows, "You have added 2 beneficiaries", Nil)(using
                 request,
                 messages
               ).toString
@@ -625,7 +625,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
           application.stop()
         }
@@ -655,7 +655,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
           redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
           application.stop()
         }
@@ -689,7 +689,10 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using
+              any(),
+              any()
+            )
 
             application.stop()
           }
@@ -722,7 +725,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
 
             redirectLocation(result).value mustEqual fakeNavigator.desiredRoute.url
 
-            verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(any(), any())
+            verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(using any(), any())
 
             application.stop()
           }
@@ -746,7 +749,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId, Nil, Nil, "Add a beneficiary", Nil)(request, messages).toString
+          view(boundForm, fakeDraftId, Nil, Nil, "Add a beneficiary", Nil)(using request, messages).toString
 
         application.stop()
       }
@@ -789,7 +792,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
           beneficiaryRows.inProgress,
           beneficiaryRows.complete,
           "You have added 175 beneficiaries"
-        )(request, messages).toString
+        )(using request, messages).toString
 
         content must include("You cannot enter another beneficiary as you have entered a maximum of 175.")
         content must include("If you have further beneficiaries to add, write to HMRC with their details.")
@@ -894,7 +897,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
             result
           ).value mustEqual "http://localhost:9781/trusts-registration/draftId/registration-progress"
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.Completed))(using any(), any())
 
           application.stop()
         }
@@ -934,7 +937,7 @@ class AddABeneficiaryControllerSpec extends SpecBase with BeforeAndAfterEach {
             result
           ).value mustEqual "http://localhost:9781/trusts-registration/draftId/registration-progress"
 
-          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(any(), any())
+          verify(mockTrustsStoreService).updateTaskStatus(mEq(draftId), mEq(TaskStatus.InProgress))(using any(), any())
 
           application.stop()
         }

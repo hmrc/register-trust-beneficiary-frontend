@@ -17,18 +17,18 @@
 package connectors
 
 import base.SpecBase
-import com.github.tomakehurst.wiremock.client.WireMock._
+import com.github.tomakehurst.wiremock.client.WireMock.*
 import errors.ServerError
 import models.TaskStatus
 import play.api.Application
-import play.api.http.Status.{BAD_REQUEST, INTERNAL_SERVER_ERROR, NOT_FOUND, OK, UNAUTHORIZED}
+import play.api.http.Status.*
 import play.api.inject.guice.GuiceApplicationBuilder
 import utils.WireMockHelper
 
 class TrustsStoreConnectorSpec extends SpecBase with WireMockHelper {
 
   override lazy val app: Application = new GuiceApplicationBuilder()
-    .configure(Seq("microservice.services.trusts-store.port" -> server.port(), "auditing.enabled" -> false): _*)
+    .configure(Seq("microservice.services.trusts-store.port" -> server.port(), "auditing.enabled" -> false)*)
     .build()
 
   ".updateTaskStatus" must {
@@ -41,7 +41,7 @@ class TrustsStoreConnectorSpec extends SpecBase with WireMockHelper {
           Seq(
             "microservice.services.trusts-store.port" -> server.port(),
             "auditing.enabled"                        -> false
-          ): _*
+          )*
         )
         .build()
 
@@ -61,15 +61,15 @@ class TrustsStoreConnectorSpec extends SpecBase with WireMockHelper {
       application.stop()
     }
 
-    Seq(INTERNAL_SERVER_ERROR, BAD_REQUEST, UNAUTHORIZED, NOT_FOUND).foreach(errorStatus =>
-      s"return default tasks when a failure occurs (e.g. ${errorStatus.toString})" in {
+    Seq(INTERNAL_SERVER_ERROR, BAD_REQUEST, UNAUTHORIZED, NOT_FOUND).foreach { errorStatus =>
+      s"return default tasks when a failure occurs (e.g. $errorStatus)" in {
 
         val application = applicationBuilder()
           .configure(
             Seq(
               "microservice.services.trusts-store.port" -> server.port(),
               "auditing.enabled"                        -> false
-            ): _*
+            )*
           )
           .build()
 
@@ -80,13 +80,16 @@ class TrustsStoreConnectorSpec extends SpecBase with WireMockHelper {
             .willReturn(aResponse().withStatus(errorStatus))
         )
 
-        connector.updateTaskStatus(fakeDraftId, TaskStatus.Completed) map { response =>
+        val futureResult =
+          connector.updateTaskStatus(fakeDraftId, TaskStatus.Completed)
+
+        whenReady(futureResult.value) { response =>
           response mustBe Left(ServerError())
         }
 
         application.stop()
       }
-    )
+    }
   }
 
 }

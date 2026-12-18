@@ -29,9 +29,9 @@ import pages.register.beneficiaries.individual.{NamePage, NationalInsuranceNumbe
 import play.api.data.Form
 import play.api.inject.bind
 import play.api.test.FakeRequest
-import play.api.test.Helpers._
-import views.html.TechnicalErrorView
+import play.api.test.Helpers.*
 import services.DraftRegistrationService
+import views.html.TechnicalErrorView
 import views.html.register.beneficiaries.individualBeneficiary.NationalInsuranceNumberView
 
 import scala.concurrent.Future
@@ -64,7 +64,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -80,7 +80,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form, fakeDraftId, name, index)(request, messages).toString
+        view(form, fakeDraftId, name, index)(using request, messages).toString
 
       application.stop()
     }
@@ -93,7 +93,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Left(ServerError()))))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -109,7 +109,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -124,7 +124,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
       val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -140,7 +140,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
       status(result) mustEqual OK
 
       contentAsString(result) mustEqual
-        view(form.fill("answer"), fakeDraftId, name, index)(request, messages).toString
+        view(form.fill("answer"), fakeDraftId, name, index)(using request, messages).toString
 
       application.stop()
     }
@@ -153,7 +153,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
       val application =
@@ -183,7 +183,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Left(ServerError()))))
 
       val application =
@@ -205,7 +205,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -218,7 +218,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
       val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+      when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
         .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
       val application =
@@ -240,7 +240,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
       val errorPage = application.injector.instanceOf[TechnicalErrorView]
 
       contentType(result) mustBe Some("text/html")
-      contentAsString(result) mustEqual errorPage()(request, messages).toString
+      contentAsString(result) mustEqual errorPage()(using request, messages).toString
 
       application.stop()
     }
@@ -254,7 +254,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
         val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
           .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -274,7 +274,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId, name, index)(request, messages).toString
+          view(boundForm, fakeDraftId, name, index)(using request, messages).toString
 
         application.stop()
       }
@@ -291,7 +291,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
 
         val mockDraftRegistrationService = mock[DraftRegistrationService]
 
-        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(any()))
+        when(mockDraftRegistrationService.retrieveSettlorNinos(any())(using any()))
           .thenReturn(EitherT[Future, TrustErrors, String](Future.successful(Right(""))))
 
         val application = applicationBuilder(userAnswers = Some(userAnswers))
@@ -313,7 +313,7 @@ class NationalInsuranceNumberControllerSpec extends SpecBase {
         status(result) mustEqual BAD_REQUEST
 
         contentAsString(result) mustEqual
-          view(boundForm, fakeDraftId, name, index)(request, messages).toString
+          view(boundForm, fakeDraftId, name, index)(using request, messages).toString
 
         application.stop()
       }

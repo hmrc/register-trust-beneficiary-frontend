@@ -18,9 +18,9 @@ package pages.register.beneficiaries
 
 import base.SpecBase
 import models.core.pages.FullName
-import models.registration.pages._
+import models.registration.pages.*
 import models.{Status, UserAnswers}
-import pages.entitystatus._
+import pages.entitystatus.*
 import pages.register.beneficiaries.classofbeneficiaries.ClassBeneficiaryDescriptionPage
 import pages.register.beneficiaries.individual.NamePage
 import play.api.libs.json.{JsObject, Json}

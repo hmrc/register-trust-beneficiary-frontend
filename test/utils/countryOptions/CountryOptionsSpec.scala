@@ -19,7 +19,7 @@ package utils.countryOptions
 import base.SpecBase
 import com.typesafe.config.ConfigException
 import play.api.i18n.{Lang, MessagesApi, MessagesImpl}
-import utils.Constants._
+import utils.Constants.*
 import utils.InputOption
 
 class CountryOptionsSpec extends SpecBase {
@@ -36,8 +36,8 @@ class CountryOptionsSpec extends SpecBase {
         )
         .build()
 
-      val messagesApi                     = app.injector.instanceOf[MessagesApi]
-      implicit val messages: MessagesImpl = MessagesImpl(lang = Lang(ENGLISH), messagesApi = messagesApi)
+      val messagesApi              = app.injector.instanceOf[MessagesApi]
+      given messages: MessagesImpl = MessagesImpl(lang = Lang(ENGLISH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptions]
       countryOption.options() mustEqual Seq(InputOption(ES, SPAIN), InputOption(GB, UNITED_KINGDOM))
@@ -55,8 +55,8 @@ class CountryOptionsSpec extends SpecBase {
         )
         .build()
 
-      val messagesApi                     = app.injector.instanceOf[MessagesApi]
-      implicit val messages: MessagesImpl = MessagesImpl(lang = Lang(WELSH), messagesApi = messagesApi)
+      val messagesApi              = app.injector.instanceOf[MessagesApi]
+      given messages: MessagesImpl = MessagesImpl(lang = Lang(WELSH), messagesApi = messagesApi)
 
       val countryOption: CountryOptions = application.injector.instanceOf[CountryOptions]
       countryOption.options() mustEqual Seq(InputOption(ES, "Sbaen"), InputOption(GB, "Y Deyrnas Unedig"))

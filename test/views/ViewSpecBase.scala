@@ -40,7 +40,7 @@ trait ViewSpecBase extends SpecBase {
   }
 
   def assertEqualsMessage(doc: Document, cssSelector: String, expectedMessageKey: String, args: Any*): Assertion =
-    assertEqualsValue(doc, cssSelector, ViewUtils.breadcrumbTitle(messages(expectedMessageKey, args: _*)))
+    assertEqualsValue(doc, cssSelector, ViewUtils.breadcrumbTitle(messages(expectedMessageKey, args*)))
 
   def assertEqualsValue(doc: Document, cssSelector: String, expectedValue: String): Assertion = {
     val elements = doc.select(cssSelector)
@@ -54,7 +54,7 @@ trait ViewSpecBase extends SpecBase {
   def assertPageTitleEqualsMessage(doc: Document, expectedMessageKey: String, args: Any*): Assertion = {
     val headers = doc.getElementsByTag("h1")
     headers.size                                 mustBe 1
-    headers.first.text.replaceAll("\u00a0", " ") mustBe messages(expectedMessageKey, args: _*).replaceAll("&nbsp;", " ")
+    headers.first.text.replaceAll("\u00a0", " ") mustBe messages(expectedMessageKey, args*).replaceAll("&nbsp;", " ")
   }
 
   def assertPageTitleWithCaptionEqualsMessages(doc: Document, expectedMessageKey: String): Assertion = {
@@ -82,7 +82,7 @@ trait ViewSpecBase extends SpecBase {
     val expectedCaption =
       s"${messages(s"$expectedMessageKey.caption.hidden")} ${messages(s"$expectedMessageKey.caption", captionParam)}"
 
-    val expectedHeading = messages(s"$expectedMessageKey.heading", args: _*)
+    val expectedHeading = messages(s"$expectedMessageKey.heading", args*)
 
     val expected = s"$expectedCaption $expectedHeading"
       .replaceAll("&nbsp;", " ")
@@ -170,14 +170,14 @@ trait ViewSpecBase extends SpecBase {
   def assertContainsTextForId(doc: Document, id: String, expectedText: String): Assertion =
     assert(doc.getElementById(id).text() == expectedText, s"\n\nElement $id does not have text $expectedText")
 
-  def viewFor[A](data: Option[UserAnswers])(implicit tag: ClassTag[A]): A = {
+  def viewFor[A](data: Option[UserAnswers])(using tag: ClassTag[A]): A = {
     val application = applicationBuilder(data).build()
     val view        = application.injector.instanceOf[A]
     application.stop()
     view
   }
 
-  def viewForAgent[A](data: Option[UserAnswers])(implicit tag: ClassTag[A]): A = {
+  def viewForAgent[A](data: Option[UserAnswers])(using tag: ClassTag[A]): A = {
     val application = applicationBuilder(data, affinityGroup = AffinityGroup.Agent).build()
     val view        = application.injector.instanceOf[A]
     application.stop()

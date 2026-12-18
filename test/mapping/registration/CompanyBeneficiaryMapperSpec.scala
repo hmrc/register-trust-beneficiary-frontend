@@ -20,9 +20,9 @@ import base.SpecBase
 import generators.Generators
 import models.core.pages.{InternationalAddress, UKAddress}
 import models.{AddressType, CompanyType, IdentificationOrgType}
-import pages.register.beneficiaries.companyoremploymentrelated.company._
-import pages.register.beneficiaries.companyoremploymentrelated.company.mld5._
-import utils.Constants._
+import pages.register.beneficiaries.companyoremploymentrelated.company.*
+import pages.register.beneficiaries.companyoremploymentrelated.company.mld5.*
+import utils.Constants.*
 
 class CompanyBeneficiaryMapperSpec extends SpecBase with Generators {
 

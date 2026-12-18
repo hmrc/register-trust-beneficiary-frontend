@@ -22,7 +22,7 @@ import sections.beneficiaries.{Beneficiaries, IndividualBeneficiaries}
 
 case class MetaData(index: Int) extends QuestionPage[MetaData] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ IndividualBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ IndividualBeneficiaries.toString \ index \ toString
 
   override def toString: String = "metaData"
 

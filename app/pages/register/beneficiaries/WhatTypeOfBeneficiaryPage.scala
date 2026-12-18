@@ -19,16 +19,16 @@ package pages.register.beneficiaries
 import errors.TrustErrors
 import models.UserAnswers
 import models.registration.pages.WhatTypeOfBeneficiary
-import models.registration.pages.WhatTypeOfBeneficiary._
+import models.registration.pages.WhatTypeOfBeneficiary.*
 import pages.QuestionPage
 import pages.register.beneficiaries.charityortrust.CharityOrTrustPage
 import pages.register.beneficiaries.companyoremploymentrelated.CompanyOrEmploymentRelatedPage
-import play.api.libs.json._
-import sections.beneficiaries._
+import play.api.libs.json.*
+import sections.beneficiaries.*
 
 case object WhatTypeOfBeneficiaryPage extends QuestionPage[WhatTypeOfBeneficiary] with TypeOfBeneficiaryPage {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ toString
 
   override def toString: String = "whatTypeOfBeneficiary"
 
@@ -47,13 +47,13 @@ case object WhatTypeOfBeneficiaryPage extends QuestionPage[WhatTypeOfBeneficiary
       OtherBeneficiaries.path
     )
 
-    implicit class RemoveSubTypes(userAnswers: Either[TrustErrors, UserAnswers]) {
+    extension (answers: Either[TrustErrors, UserAnswers]) {
       def removeAllSubTypes(): Either[TrustErrors, UserAnswers]                =
-        userAnswers.removeCharityOrTrustSubType().removeCompanyOrEmploymentSubType()
+        answers.removeCharityOrTrustSubType().removeCompanyOrEmploymentSubType()
       def removeCharityOrTrustSubType(): Either[TrustErrors, UserAnswers]      =
-        userAnswers.flatMap(_.remove(CharityOrTrustPage))
+        answers.flatMap(_.remove(CharityOrTrustPage))
       def removeCompanyOrEmploymentSubType(): Either[TrustErrors, UserAnswers] =
-        userAnswers.flatMap(_.remove(CompanyOrEmploymentRelatedPage))
+        answers.flatMap(_.remove(CompanyOrEmploymentRelatedPage))
     }
 
     value match {

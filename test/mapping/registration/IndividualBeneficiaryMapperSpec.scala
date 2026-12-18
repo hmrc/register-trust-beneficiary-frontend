@@ -23,9 +23,9 @@ import models.registration.pages.PassportOrIdCardDetails
 import models.registration.pages.RoleInCompany.Director
 import models.{AddressType, IdentificationType, IndividualDetailsType, PassportType, YesNoDontKnow}
 import org.scalatest.OptionValues
-import pages.register.beneficiaries.individual._
-import pages.register.beneficiaries.individual.mld5._
-import utils.Constants._
+import pages.register.beneficiaries.individual.*
+import pages.register.beneficiaries.individual.mld5.*
+import utils.Constants.*
 
 import java.time.LocalDate
 

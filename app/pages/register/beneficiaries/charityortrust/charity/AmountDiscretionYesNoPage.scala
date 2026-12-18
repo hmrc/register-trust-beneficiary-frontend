@@ -24,7 +24,7 @@ import sections.beneficiaries.{Beneficiaries, CharityBeneficiaries}
 
 final case class AmountDiscretionYesNoPage(index: Int) extends QuestionPage[Boolean] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ CharityBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ CharityBeneficiaries.toString \ index \ toString
 
   override def toString: String = "amountDiscretionYesNo"
 

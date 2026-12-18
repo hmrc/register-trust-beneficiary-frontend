@@ -22,7 +22,7 @@ import sections.beneficiaries.{Beneficiaries, ClassOfBeneficiaries}
 
 final case class ClassBeneficiaryDescriptionPage(index: Int) extends QuestionPage[String] {
 
-  override def path: JsPath = JsPath \ Beneficiaries \ ClassOfBeneficiaries \ index \ toString
+  override def path: JsPath = JsPath \ Beneficiaries.toString \ ClassOfBeneficiaries.toString \ index \ toString
 
   override def toString: String = "description"
 }

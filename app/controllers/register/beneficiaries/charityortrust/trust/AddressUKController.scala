@@ -18,7 +18,7 @@ package controllers.register.beneficiaries.charityortrust.trust
 
 import cats.data.EitherT
 import config.annotations.TrustBeneficiary
-import controllers.actions._
+import controllers.actions.*
 import controllers.actions.register.trust.NameRequiredAction
 import forms.UKAddressFormProvider
 import navigation.Navigator
@@ -45,7 +45,7 @@ class AddressUKController @Inject() (
   val controllerComponents: MessagesControllerComponents,
   view: AddressUKView,
   technicalErrorView: TechnicalErrorView
-)(implicit ec: ExecutionContext)
+)(using ec: ExecutionContext)
     extends FrontendBaseController with I18nSupport with Logging {
 
   private val className = getClass.getSimpleName
@@ -66,7 +66,7 @@ class AddressUKController @Inject() (
       form
         .bindFromRequest()
         .fold(
-          (formWithErrors: Form[_]) =>
+          (formWithErrors: Form[?]) =>
             Future.successful(BadRequest(view(formWithErrors, draftId, request.beneficiaryName, index))),
           value => {
             val result = for {

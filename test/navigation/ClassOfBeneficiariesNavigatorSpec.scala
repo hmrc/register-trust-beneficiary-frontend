@@ -18,7 +18,7 @@ package navigation
 
 import base.SpecBase
 import org.scalatestplus.scalacheck.ScalaCheckPropertyChecks
-import pages.register.beneficiaries.classofbeneficiaries._
+import pages.register.beneficiaries.classofbeneficiaries.*
 
 class ClassOfBeneficiariesNavigatorSpec extends SpecBase with ScalaCheckPropertyChecks {
 

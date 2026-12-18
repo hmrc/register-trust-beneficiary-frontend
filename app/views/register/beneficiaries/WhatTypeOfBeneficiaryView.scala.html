@@ -14,7 +14,7 @@
  * limitations under the License.
  *@
 
-@import controllers.register.beneficiaries.routes._
+@import controllers.register.beneficiaries.routes.*
 @import models.registration.pages.WhatTypeOfBeneficiary
 @import viewmodels.RadioOption
 @import views.html.components.{ErrorSummary, SubmitButton, InputRadio}
@@ -27,7 +27,7 @@
     formHelper: FormWithCSRF
 )
 
-@(form: Form[_], draftId: String, beneficiaryAdded : Boolean, options: List[RadioOption])(implicit request: Request[_], messages: Messages)
+@(form: Form[?], draftId: String, beneficiaryAdded : Boolean, options: List[RadioOption])(using request: Request[?], messages: Messages)
 
 @title = {@if(beneficiaryAdded){@messages("whatTypeOfBeneficiary.next.title")}else{@messages("whatTypeOfBeneficiary.first.title")}}
 
